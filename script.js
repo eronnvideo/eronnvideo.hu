@@ -1,6 +1,6 @@
 /* =========================================================
    ERONNVIDEO.HU — script.js
-   Cookie consent + Facebook iframe reveal + Formspree submit
+   Cookie preferences + Facebook embeds + Formspree + Google Ads
    ========================================================= */
 
 (function () {
@@ -24,32 +24,51 @@
   });
 
   /* ---------- COOKIE CONSENT ---------- */
-  var COOKIE_KEY = 'eronnvideo_fb_consent';
+  var FACEBOOK_CONSENT_KEY = 'eronnvideo_fb_consent';
+  var ADS_CONSENT_KEY = 'eronnvideo_ads_consent';
+  var GOOGLE_ADS_ID = 'AW-11565926237';
   var banner = document.getElementById('cookieBanner');
+  var facebookInput = document.getElementById('cookieFacebook');
+  var adsInput = document.getElementById('cookieAds');
+  var preferencesBtn = document.getElementById('cookiePreferences');
+  var acceptBtn = document.getElementById('cookieAccept');
+  var declineBtn = document.getElementById('cookieDecline');
+  var facebookConsent = getConsent(FACEBOOK_CONSENT_KEY);
+  var adsConsent = getConsent(ADS_CONSENT_KEY);
+  var adsAllowed = false;
+  var googleTagStarted = false;
+  var returnFocus = false;
 
-  function getConsent() {
+  function getConsent(key) {
     try {
-      return localStorage.getItem(COOKIE_KEY);
+      var value = localStorage.getItem(key);
+      return value === 'accepted' || value === 'declined' ? value : null;
     } catch (e) {
       return null;
     }
   }
 
-  function setConsent(value) {
+  function setConsent(key, value) {
     try {
-      localStorage.setItem(COOKIE_KEY, value);
+      localStorage.setItem(key, value);
     } catch (e) {
       /* ignore */
     }
   }
 
-  function loadFacebookIframes() {
+  function updateFacebookEmbeds() {
     document.querySelectorAll('.review-card').forEach(function (card) {
       var src = card.getAttribute('data-fb-src');
       if (!src) return;
       var placeholder = card.querySelector('.review-placeholder');
-      if (placeholder) placeholder.remove();
-      if (card.querySelector('iframe')) return;
+      var existingIframe = card.querySelector('.review-frame');
+      var allowed = facebookConsent === 'accepted';
+      if (placeholder) placeholder.hidden = allowed;
+      if (!allowed) {
+        if (existingIframe) existingIframe.remove();
+        return;
+      }
+      if (existingIframe) return;
 
       var iframe = document.createElement('iframe');
       iframe.className = 'review-frame';
@@ -66,45 +85,122 @@
   }
 
   function showBanner() {
+    if (facebookInput) facebookInput.checked = facebookConsent === 'accepted';
+    if (adsInput) adsInput.checked = adsConsent === 'accepted';
     if (banner) banner.classList.add('show');
   }
 
-  function hideBanner() {
+  function savePreferences(allowFacebook, allowAds) {
+    facebookConsent = allowFacebook ? 'accepted' : 'declined';
+    setConsent(FACEBOOK_CONSENT_KEY, facebookConsent);
+    if (adsInput) {
+      adsConsent = allowAds ? 'accepted' : 'declined';
+      setConsent(ADS_CONSENT_KEY, adsConsent);
+      updateAdsConsent();
+    }
+    updateFacebookEmbeds();
     if (banner) banner.classList.remove('show');
+    if (returnFocus && preferencesBtn) preferencesBtn.focus({ preventScroll: true });
+    returnFocus = false;
   }
 
-  if (getConsent() === 'accepted') {
-    loadFacebookIframes();
-  } else {
-    showBanner();
+  /* ---------- GOOGLE ADS (BASIC CONSENT MODE V2) ---------- */
+  window.dataLayer = window.dataLayer || [];
+  function gtag() {
+    window.dataLayer.push(arguments);
+  }
+  window.gtag = gtag;
+  gtag('consent', 'default', {
+    ad_storage: 'denied',
+    ad_user_data: 'denied',
+    ad_personalization: 'denied',
+    analytics_storage: 'denied'
+  });
+
+  function updateAdsConsent() {
+    var allowed = adsConsent === 'accepted';
+    if (adsAllowed === allowed) return;
+    adsAllowed = allowed;
+    gtag('consent', 'update', {
+      ad_storage: allowed ? 'granted' : 'denied',
+      ad_user_data: allowed ? 'granted' : 'denied',
+      ad_personalization: 'denied',
+      analytics_storage: 'denied'
+    });
+    if (!allowed || googleTagStarted) return;
+
+    googleTagStarted = true;
+    gtag('set', 'allow_ad_personalization_signals', false);
+    gtag('js', new Date());
+    gtag('config', GOOGLE_ADS_ID, { send_page_view: false });
+
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + GOOGLE_ADS_ID;
+    document.head.appendChild(tag);
   }
 
-  var acceptBtn = document.getElementById('cookieAccept');
-  var declineBtn = document.getElementById('cookieDecline');
+  function trackConfirmedSubmission(response) {
+    response.json().then(function (result) {
+      if (adsAllowed && result && !result.error && !result.errors && result.ok !== false &&
+          (result.ok === true || typeof result.next === 'string')) {
+        gtag('event', 'conversion', { send_to: 'AW-11565926237/hxqhCMzWtMIdEN2OiIsr' });
+      }
+    }).catch(function () {
+      // Tracking must never affect the form's success or error messages.
+    });
+  }
+
+  updateFacebookEmbeds();
+  updateAdsConsent();
+  if (!facebookConsent || (adsInput && !adsConsent)) showBanner();
+
+  window.addEventListener('storage', function (e) {
+    if (e.storageArea !== localStorage) return;
+    if (e.key === FACEBOOK_CONSENT_KEY || e.key === null) {
+      facebookConsent = getConsent(FACEBOOK_CONSENT_KEY);
+      if (facebookInput) facebookInput.checked = facebookConsent === 'accepted';
+      updateFacebookEmbeds();
+    }
+    if (e.key === ADS_CONSENT_KEY || e.key === null) {
+      adsConsent = getConsent(ADS_CONSENT_KEY);
+      if (adsInput) adsInput.checked = adsConsent === 'accepted';
+      updateAdsConsent();
+    }
+  });
+
+  if (preferencesBtn) {
+    preferencesBtn.addEventListener('click', function () {
+      returnFocus = true;
+      showBanner();
+      if (facebookInput) facebookInput.focus();
+    });
+  }
 
   if (acceptBtn) {
     acceptBtn.addEventListener('click', function () {
-      setConsent('accepted');
-      hideBanner();
-      loadFacebookIframes();
+      savePreferences(!facebookInput || facebookInput.checked, adsInput && adsInput.checked);
     });
   }
 
   if (declineBtn) {
     declineBtn.addEventListener('click', function () {
-      setConsent('declined');
-      hideBanner();
+      savePreferences(false, false);
     });
   }
 
   /* ---------- FORMSPREE SUBMIT ---------- */
   var form = document.getElementById('contactForm');
+  var submitting = false;
   if (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      if (submitting) return;
       var status = document.getElementById('formStatus');
       var submitBtn = form.querySelector('.form-submit');
       var data = new FormData(form);
+      var canTrackSubmission = adsAllowed;
+      submitting = true;
 
       if (status) {
         status.textContent = 'Küldés folyamatban…';
@@ -125,6 +221,7 @@
                 'Köszönöm az üzenetet! Hamarosan jelentkezem.';
               status.className = 'form-status success';
             }
+            if (canTrackSubmission && adsAllowed) trackConfirmedSubmission(response);
           } else {
             return response.json().then(function (data) {
               throw new Error(
@@ -143,6 +240,7 @@
           }
         })
         .finally(function () {
+          submitting = false;
           if (submitBtn) submitBtn.disabled = false;
         });
     });

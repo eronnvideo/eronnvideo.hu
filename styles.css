@@ -865,6 +865,10 @@ a {
   color: #8d8375;
 }
 
+.site-footer #cookiePreferences {
+  margin-top: 12px;
+}
+
 /* ===== NAPTAR ===== */
 .calendar-section {
   padding: clamp(40px, 5vw, 70px) 16px clamp(20px, 3vw, 40px);
@@ -1265,6 +1269,10 @@ a {
   font-size: 13px;
   line-height: 1.5;
   text-align: center;
+}
+
+.review-placeholder[hidden] {
+  display: none;
 }
 
 .review-placeholder-icon {

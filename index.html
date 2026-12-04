@@ -197,6 +197,30 @@
           <h3 class="pf-name">Zsuzsi &amp; Gyula</h3>
         </article>
 
+        <article class="pf-card">
+          <div class="pf-video-wrap">
+            <div class="pf-video-frame">
+              <iframe src="https://www.youtube.com/embed/FRpxVQsVf-4?rel=0"
+                title="Fanni és Geri esküvői videó"
+                allowfullscreen loading="lazy"></iframe>
+              <span class="pf-play-icon"></span>
+            </div>
+          </div>
+          <h3 class="pf-name">Fanni &amp; Geri</h3>
+        </article>
+
+        <article class="pf-card">
+          <div class="pf-video-wrap">
+            <div class="pf-video-frame">
+              <iframe src="https://www.youtube.com/embed/dKpMJqiJioY?rel=0"
+                title="Anett és Márk esküvői videó"
+                allowfullscreen loading="lazy"></iframe>
+              <span class="pf-play-icon"></span>
+            </div>
+          </div>
+          <h3 class="pf-name">Anett &amp; Márk</h3>
+        </article>
+
       </div>
     </div>
   </section>
@@ -658,18 +682,21 @@
       <p class="footer-brand">ERONNVIDEO</p>
       <p class="footer-copy">© 2022 ERONNVIDEO — Padányi Áron esküvői videós. Minden jog fenntartva.</p>
       <p class="footer-meta">Letisztult, cinematic esküvői filmek természetes pillanatokkal.</p>
+      <button id="cookiePreferences" class="cookie-btn cookie-btn-decline" type="button" aria-controls="cookieBanner">Sütibeállítások</button>
     </div>
   </footer>
 
   <!-- ===== COOKIE BANNER ===== -->
   <div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Cookie hozzájárulás">
     <p class="cookie-banner-text">
-      Az oldal Facebook beágyazásokat használ a vélemények megjelenítéséhez,
-      melyek harmadik féltől származó sütiket tárolhatnak. Engedélyezed?
+      <label><input id="cookieFacebook" type="checkbox" autocomplete="off"> Facebook-vélemények megjelenítése. A Facebook sütiket használhat.</label>
+    </p>
+    <p class="cookie-banner-text">
+      <label><input id="cookieAds" type="checkbox" autocomplete="off"> Google Ads mérés. A Google sütiket és hirdetési azonosítókat használhat annak mérésére, hogy egy hirdetésből érkezett-e az ajánlatkérés.</label>
     </p>
     <div class="cookie-banner-buttons">
-      <button id="cookieDecline" class="cookie-btn cookie-btn-decline" type="button">Elutasítom</button>
-      <button id="cookieAccept" class="cookie-btn cookie-btn-accept" type="button">Elfogadom</button>
+      <button id="cookieDecline" class="cookie-btn cookie-btn-decline" type="button">Mindet elutasítom</button>
+      <button id="cookieAccept" class="cookie-btn cookie-btn-accept" type="button">Beállítások mentése</button>
     </div>
   </div>
 

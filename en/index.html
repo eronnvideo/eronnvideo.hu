@@ -197,6 +197,30 @@
           <h3 class="pf-name">Zsuzsi &amp; Gyula</h3>
         </article>
 
+        <article class="pf-card">
+          <div class="pf-video-wrap">
+            <div class="pf-video-frame">
+              <iframe src="https://www.youtube.com/embed/FRpxVQsVf-4?rel=0"
+                title="Fanni and Geri wedding film"
+                allowfullscreen loading="lazy"></iframe>
+              <span class="pf-play-icon"></span>
+            </div>
+          </div>
+          <h3 class="pf-name">Fanni &amp; Geri</h3>
+        </article>
+
+        <article class="pf-card">
+          <div class="pf-video-wrap">
+            <div class="pf-video-frame">
+              <iframe src="https://www.youtube.com/embed/dKpMJqiJioY?rel=0"
+                title="Anett and Márk wedding film"
+                allowfullscreen loading="lazy"></iframe>
+              <span class="pf-play-icon"></span>
+            </div>
+          </div>
+          <h3 class="pf-name">Anett &amp; Márk</h3>
+        </article>
+
       </div>
     </div>
   </section>
@@ -658,18 +682,21 @@
       <p class="footer-brand">ERONNVIDEO</p>
       <p class="footer-copy">© 2022 ERONNVIDEO — Aron Padanyi cinematic wedding filmmaker. All rights reserved.</p>
       <p class="footer-meta">Clean, cinematic wedding films with natural moments.</p>
+      <button id="cookiePreferences" class="cookie-btn cookie-btn-decline" type="button" aria-controls="cookieBanner">Cookie settings</button>
     </div>
   </footer>
 
   <!-- ===== COOKIE BANNER ===== -->
   <div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Cookie consent">
     <p class="cookie-banner-text">
-      This page uses Facebook embeds to display reviews.
-      These may store third-party cookies. Do you allow them?
+      <label><input id="cookieFacebook" type="checkbox" autocomplete="off"> Show Facebook reviews. Facebook may use cookies.</label>
+    </p>
+    <p class="cookie-banner-text">
+      <label><input id="cookieAds" type="checkbox" autocomplete="off"> Google Ads measurement. Google may use cookies and advertising identifiers to measure whether a quote request came from an ad.</label>
     </p>
     <div class="cookie-banner-buttons">
-      <button id="cookieDecline" class="cookie-btn cookie-btn-decline" type="button">Decline</button>
-      <button id="cookieAccept" class="cookie-btn cookie-btn-accept" type="button">Accept</button>
+      <button id="cookieDecline" class="cookie-btn cookie-btn-decline" type="button">Reject all</button>
+      <button id="cookieAccept" class="cookie-btn cookie-btn-accept" type="button">Save settings</button>
     </div>
   </div>
 
