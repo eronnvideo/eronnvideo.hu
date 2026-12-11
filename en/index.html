@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="../assets/leaflet/leaflet.css">
 
   <!-- Site styles -->
-  <link rel="stylesheet" href="../styles.css?v=20261211-3">
+  <link rel="stylesheet" href="../styles.css?v=20261211-4">
 
   <!-- Schema.org JSON-LD: LocalBusiness + Reviews -->
   <script type="application/ld+json">
@@ -320,21 +320,23 @@
   </section>
 
   <!-- ===== NAPTAR ===== -->
-  <section id="elerhetoseg" class="calendar-section" data-inline-embed="calendar">
+  <section id="elerhetoseg" class="calendar-section">
     <div class="section-title-wrap">
       <h2 class="lux-title">Available Dates</h2>
     </div>
-    <div class="site-link-panel">
-      <p>Have a date in mind? Send it with your enquiry and I’ll confirm availability.</p>
-      <div class="site-link-actions">
-        <a class="site-link-button" href="https://calendar.google.com/calendar/embed?src=e749dacc2b30b4d7f85954bf426b1d315199a40261d617643d0c029951f7e88e%40group.calendar.google.com&amp;ctz=Europe%2FBudapest&amp;hl=en&amp;mode=MONTH&amp;wkst=2&amp;showTitle=0&amp;showPrint=0&amp;showTz=0&amp;showCalendars=0&amp;showTabs=0" target="_blank" rel="noopener noreferrer" data-embed-toggle data-close-label="Close calendar" aria-controls="calendarEmbed" aria-describedby="calendarCookies" aria-expanded="false">Load calendar</a>
-        <a href="#ajanlatkeres">Ask about a date</a>
-        <a href="https://calendar.google.com/calendar/embed?src=e749dacc2b30b4d7f85954bf426b1d315199a40261d617643d0c029951f7e88e%40group.calendar.google.com&amp;ctz=Europe%2FBudapest&amp;hl=en&amp;mode=MONTH&amp;wkst=2&amp;showTitle=0&amp;showPrint=0&amp;showTz=0&amp;showCalendars=0&amp;showTabs=0" data-calendar-link target="_blank" rel="noopener noreferrer">Open Google Calendar</a>
+    <div class="availability-calendar" data-availability>
+      <div class="availability-navigation">
+        <button type="button" data-month-back aria-label="Previous month">‹</button>
+        <h3 data-calendar-month aria-live="polite"></h3>
+        <button type="button" data-month-forward aria-label="Next month">›</button>
       </div>
-      <p class="embed-cookie-note" id="calendarCookies">Google may use cookies. This browser remembers your choice.</p>
-    </div>
-    <div class="calendar-embed" id="calendarEmbed" data-embed-content hidden>
-      <div data-embed-frame data-frame-title="Booked wedding dates"></div>
+      <div class="availability-days" data-calendar-days></div>
+      <p class="availability-legend"><span aria-hidden="true"></span> Date marked</p>
+      <p class="availability-note">Availability snapshot <time data-calendar-date></time>. Please ask me to confirm your date.</p>
+      <div class="site-link-actions">
+        <a href="#ajanlatkeres">Ask about a date</a>
+        <a href="https://calendar.google.com/calendar/embed?src=e749dacc2b30b4d7f85954bf426b1d315199a40261d617643d0c029951f7e88e%40group.calendar.google.com&amp;ctz=Europe%2FBudapest&amp;hl=en&amp;mode=MONTH&amp;wkst=2&amp;showTitle=0&amp;showPrint=0&amp;showTz=0&amp;showCalendars=0&amp;showTabs=0" target="_blank" rel="noopener noreferrer">Open Google Calendar</a>
+      </div>
     </div>
   </section>
 
@@ -454,21 +456,15 @@
     </div>
   </section>
 
-  <!-- ===== VELEMENYEK (FB iframes via cookie consent) ===== -->
-  <section id="velemenyek" class="reviews-section" data-inline-embed="facebook">
+  <!-- ===== VELEMENYEK ===== -->
+  <section id="velemenyek" class="reviews-section">
     <div class="section-title-wrap">
       <h2 class="lux-title">Reviews</h2>
     </div>
 
     <div class="site-link-panel">
       <p>Read feedback from couples on Facebook.</p>
-      <div class="site-link-actions">
-        <a class="site-link-button" href="https://www.facebook.com/eronnvideo" target="_blank" rel="noopener noreferrer" data-embed-toggle data-close-label="Close Facebook reviews" aria-controls="facebookEmbed" aria-describedby="facebookCookies" aria-expanded="false">Load Facebook reviews</a>
-        <a href="https://www.facebook.com/eronnvideo" target="_blank" rel="noopener noreferrer">Eronnvideo on Facebook</a>
-      </div>
-      <p class="embed-cookie-note" id="facebookCookies">Facebook may use cookies. This browser remembers your choice.</p>
-      <details class="review-links">
-        <summary>Individual reviews</summary>
+      <div class="review-links">
         <ul>
           <li><a href="https://www.facebook.com/hitmanlevi/posts/pfbid02sseU14qwS2oo4H84SKLWXkzzqShibVxdDBogJtuMu2B8A8drAqP8qSRseyz29hH2l" target="_blank" rel="noopener noreferrer">Review 1</a></li>
           <li><a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02kbfAqxYnDFiqptAXHX5jteMGy1nr67emyq4HvJvShEivBoBHiwgKfdcF8dp9iMALl&amp;id=100017724848145" target="_blank" rel="noopener noreferrer">Review 2</a></li>
@@ -487,9 +483,8 @@
           <li><a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02LtCxsz9WP8u3pKxcgLFBWofKrYDRxyBD7nid6Y3LHam2hu5xnD4oNtgvoUagoJqYl&amp;id=100004849247998" target="_blank" rel="noopener noreferrer">Review 15</a></li>
           <li><a href="https://www.facebook.com/xenia.zombori/posts/pfbid02hyG33brfpr3PjvFCpHX756cyLhdA5kQxspBv3RMn3mLgdWzkGe5N3JmqX4KSBp3Nl" target="_blank" rel="noopener noreferrer">Review 16</a></li>
         </ul>
-      </details>
+      </div>
     </div>
-    <div class="reviews-grid" id="facebookEmbed" data-embed-content data-embed-frame data-frame-title="Facebook review" data-link-title="Open on Facebook" hidden></div>
   </section>
 
   <!-- ===== INFORMACIOK ===== -->
@@ -599,6 +594,7 @@
   <script src="../assets/leaflet/leaflet.js" defer></script>
   <script src="../assets/map-basemap.js" defer></script>
   <script src="../assets/map-data.js" defer></script>
-  <script src="../script.js?v=20261211-3" defer></script>
+  <script src="../assets/availability.js?v=20261211" defer></script>
+  <script src="../script.js?v=20261211-4" defer></script>
 </body>
 </html>

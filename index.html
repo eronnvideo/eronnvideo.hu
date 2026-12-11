@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="assets/leaflet/leaflet.css">
 
   <!-- Saját styles -->
-  <link rel="stylesheet" href="styles.css?v=20261211-3">
+  <link rel="stylesheet" href="styles.css?v=20261211-4">
 
   <!-- Schema.org JSON-LD: LocalBusiness + Reviews -->
   <script type="application/ld+json">
@@ -320,21 +320,23 @@
   </section>
 
   <!-- ===== NAPTAR ===== -->
-  <section id="elerhetoseg" class="calendar-section" data-inline-embed="calendar">
+  <section id="elerhetoseg" class="calendar-section">
     <div class="section-title-wrap">
       <h2 class="lux-title">Elérhető Dátumok</h2>
     </div>
-    <div class="site-link-panel">
-      <p>Megvan az esküvő dátuma? Írjátok meg, és visszajelzek az elérhetőségről.</p>
-      <div class="site-link-actions">
-        <a class="site-link-button" href="https://calendar.google.com/calendar/embed?src=e749dacc2b30b4d7f85954bf426b1d315199a40261d617643d0c029951f7e88e%40group.calendar.google.com&amp;ctz=Europe%2FBudapest&amp;hl=hu&amp;mode=MONTH&amp;wkst=2&amp;showTitle=0&amp;showPrint=0&amp;showTz=0&amp;showCalendars=0&amp;showTabs=0" target="_blank" rel="noopener noreferrer" data-embed-toggle data-close-label="Naptár bezárása" aria-controls="calendarEmbed" aria-describedby="calendarCookies" aria-expanded="false">Naptár betöltése</a>
-        <a href="#ajanlatkeres">Rákérdezek a dátumra</a>
-        <a href="https://calendar.google.com/calendar/embed?src=e749dacc2b30b4d7f85954bf426b1d315199a40261d617643d0c029951f7e88e%40group.calendar.google.com&amp;ctz=Europe%2FBudapest&amp;hl=hu&amp;mode=MONTH&amp;wkst=2&amp;showTitle=0&amp;showPrint=0&amp;showTz=0&amp;showCalendars=0&amp;showTabs=0" data-calendar-link target="_blank" rel="noopener noreferrer">Megnyitás a Google Naptárban</a>
+    <div class="availability-calendar" data-availability>
+      <div class="availability-navigation">
+        <button type="button" data-month-back aria-label="Előző hónap">‹</button>
+        <h3 data-calendar-month aria-live="polite"></h3>
+        <button type="button" data-month-forward aria-label="Következő hónap">›</button>
       </div>
-      <p class="embed-cookie-note" id="calendarCookies">A Google sütiket használhat. A böngésző megjegyzi a választásodat.</p>
-    </div>
-    <div class="calendar-embed" id="calendarEmbed" data-embed-content hidden>
-      <div data-embed-frame data-frame-title="Foglalt esküvői dátumok"></div>
+      <div class="availability-days" data-calendar-days></div>
+      <p class="availability-legend"><span aria-hidden="true"></span> Jelölt dátum</p>
+      <p class="availability-note">Foglaltsági állapot <time data-calendar-date></time>. A pontos elérhetőséget egyeztetjük.</p>
+      <div class="site-link-actions">
+        <a href="#ajanlatkeres">Rákérdezek a dátumra</a>
+        <a href="https://calendar.google.com/calendar/embed?src=e749dacc2b30b4d7f85954bf426b1d315199a40261d617643d0c029951f7e88e%40group.calendar.google.com&amp;ctz=Europe%2FBudapest&amp;hl=hu&amp;mode=MONTH&amp;wkst=2&amp;showTitle=0&amp;showPrint=0&amp;showTz=0&amp;showCalendars=0&amp;showTabs=0" target="_blank" rel="noopener noreferrer">Megnyitás a Google Naptárban</a>
+      </div>
     </div>
   </section>
 
@@ -454,21 +456,15 @@
     </div>
   </section>
 
-  <!-- ===== VELEMENYEK (FB iframes via cookie consent) ===== -->
-  <section id="velemenyek" class="reviews-section" data-inline-embed="facebook">
+  <!-- ===== VELEMENYEK ===== -->
+  <section id="velemenyek" class="reviews-section">
     <div class="section-title-wrap">
       <h2 class="lux-title">Vélemények</h2>
     </div>
 
     <div class="site-link-panel">
       <p>Olvassatok bele, mit írtak a korábbi párok a Facebookon.</p>
-      <div class="site-link-actions">
-        <a class="site-link-button" href="https://www.facebook.com/eronnvideo" target="_blank" rel="noopener noreferrer" data-embed-toggle data-close-label="Facebook-vélemények bezárása" aria-controls="facebookEmbed" aria-describedby="facebookCookies" aria-expanded="false">Facebook-vélemények betöltése</a>
-        <a href="https://www.facebook.com/eronnvideo" target="_blank" rel="noopener noreferrer">Eronnvideo a Facebookon</a>
-      </div>
-      <p class="embed-cookie-note" id="facebookCookies">A Facebook sütiket használhat. A böngésző megjegyzi a választásodat.</p>
-      <details class="review-links">
-        <summary>Korábbi visszajelzések</summary>
+      <div class="review-links">
         <ul>
           <li><a href="https://www.facebook.com/hitmanlevi/posts/pfbid02sseU14qwS2oo4H84SKLWXkzzqShibVxdDBogJtuMu2B8A8drAqP8qSRseyz29hH2l" target="_blank" rel="noopener noreferrer">1. vélemény</a></li>
           <li><a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02kbfAqxYnDFiqptAXHX5jteMGy1nr67emyq4HvJvShEivBoBHiwgKfdcF8dp9iMALl&amp;id=100017724848145" target="_blank" rel="noopener noreferrer">2. vélemény</a></li>
@@ -487,9 +483,8 @@
           <li><a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02LtCxsz9WP8u3pKxcgLFBWofKrYDRxyBD7nid6Y3LHam2hu5xnD4oNtgvoUagoJqYl&amp;id=100004849247998" target="_blank" rel="noopener noreferrer">15. vélemény</a></li>
           <li><a href="https://www.facebook.com/xenia.zombori/posts/pfbid02hyG33brfpr3PjvFCpHX756cyLhdA5kQxspBv3RMn3mLgdWzkGe5N3JmqX4KSBp3Nl" target="_blank" rel="noopener noreferrer">16. vélemény</a></li>
         </ul>
-      </details>
+      </div>
     </div>
-    <div class="reviews-grid" id="facebookEmbed" data-embed-content data-embed-frame data-frame-title="Facebook-vélemény" data-link-title="Megnyitás Facebookon" hidden></div>
   </section>
 
   <!-- ===== INFORMACIOK ===== -->
@@ -599,6 +594,7 @@
   <script src="assets/leaflet/leaflet.js" defer></script>
   <script src="assets/map-basemap.js" defer></script>
   <script src="assets/map-data.js" defer></script>
-  <script src="script.js?v=20261211-3" defer></script>
+  <script src="assets/availability.js?v=20261211" defer></script>
+  <script src="script.js?v=20261211-4" defer></script>
 </body>
 </html>

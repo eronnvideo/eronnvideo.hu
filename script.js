@@ -140,130 +140,65 @@
     if (!consent) showBanner();
   }
 
-  /* ---------- OPTIONAL CALENDAR AND FACEBOOK EMBEDS ---------- */
-  function createEmbedFrame(url, title) {
-    var iframe = document.createElement('iframe');
-    iframe.title = title;
-    iframe.referrerPolicy = 'no-referrer';
-    iframe.loading = 'lazy';
-    iframe.src = url.toString();
-    return iframe;
-  }
+  /* ---------- AVAILABILITY CALENDAR ---------- */
+  var availability = document.querySelector('[data-availability]');
+  if (availability && typeof weddingAvailability !== 'undefined') {
+    var language = document.documentElement.lang === 'en' ? 'en-GB' : 'hu-HU';
+    var marked = new Set(weddingAvailability.marked);
+    var current = new Date();
+    var month = new Date(Date.UTC(current.getFullYear(), current.getMonth(), 1));
+    var monthFormat = new Intl.DateTimeFormat(language, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    var dayFormat = new Intl.DateTimeFormat(language, { weekday: 'short', timeZone: 'UTC' });
+    var dateFormat = new Intl.DateTimeFormat(language, { dateStyle: 'long', timeZone: 'UTC' });
+    var days = availability.querySelector('[data-calendar-days]');
+    var title = availability.querySelector('[data-calendar-month]');
+    var updated = availability.querySelector('[data-calendar-date]');
+    updated.dateTime = weddingAvailability.updated;
+    updated.textContent = dateFormat.format(new Date(weddingAvailability.updated));
 
-  function setupEmbedToggle(section, frameHost, loadFrame) {
-    var service = section.dataset.inlineEmbed;
-    var preferenceKey = 'eronnvideo_embed_' + service;
-    var toggle = section.querySelector('[data-embed-toggle]');
-    var content = section.querySelector('[data-embed-content]');
-    var openLabel = toggle.textContent;
-
-    function readPreference() {
-      try {
-        var saved = JSON.parse(localStorage.getItem(preferenceKey));
-        if (saved && typeof saved.allowed === 'boolean') return saved.allowed;
-        // Older versions saved explicit service choices alongside the Ads choice.
-        var previous = readConsent();
-        if (!previous || typeof previous.choices[service] !== 'boolean') return false;
-        var allowed = previous.choices[service];
-        localStorage.setItem(preferenceKey, JSON.stringify({ allowed: allowed, savedAt: previous.savedAt }));
-        return allowed;
-      } catch (e) {
-        return false;
+    function renderMonth() {
+      var cells = document.createDocumentFragment();
+      title.textContent = monthFormat.format(month);
+      for (var weekday = 1; weekday <= 7; weekday += 1) {
+        var name = document.createElement('span');
+        name.className = 'availability-weekday';
+        name.textContent = dayFormat.format(new Date(Date.UTC(2024, 0, weekday)));
+        cells.appendChild(name);
       }
+      var startColumn = (month.getUTCDay() + 6) % 7;
+      for (var i = 0; i < startColumn; i += 1) {
+        var spacer = document.createElement('span');
+        spacer.setAttribute('aria-hidden', 'true');
+        cells.appendChild(spacer);
+      }
+      var year = month.getUTCFullYear();
+      var monthNumber = month.getUTCMonth();
+      var length = new Date(Date.UTC(year, monthNumber + 1, 0)).getUTCDate();
+      for (var day = 1; day <= length; day += 1) {
+        var date = new Date(Date.UTC(year, monthNumber, day));
+        var isoDate = date.toISOString().slice(0, 10);
+        var cell = document.createElement('time');
+        cell.dateTime = isoDate;
+        cell.textContent = day;
+        if (marked.has(isoDate)) {
+          cell.className = 'availability-marked';
+          cell.setAttribute('aria-label', dateFormat.format(date) + (language === 'hu-HU' ? ' – jelölt dátum' : ' – marked date'));
+        }
+        cells.appendChild(cell);
+      }
+      days.replaceChildren(cells);
     }
 
-    function displayEmbed(opening) {
-      if (content.hidden === !opening) return;
-      content.hidden = !opening;
-      toggle.setAttribute('aria-expanded', String(opening));
-      toggle.textContent = opening ? toggle.dataset.closeLabel : openLabel;
-      if (opening) {
-        loadFrame();
-      } else {
-        frameHost.replaceChildren();
-      }
-    }
-
-    toggle.addEventListener('click', function (event) {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      var opening = content.hidden;
-      try {
-        localStorage.setItem(preferenceKey, JSON.stringify({ allowed: opening, savedAt: new Date().toISOString() }));
-      } catch (e) {
-        // Keep the current page usable when browser storage is unavailable.
-      }
-      displayEmbed(opening);
+    availability.querySelector('[data-month-back]').addEventListener('click', function () {
+      month.setUTCMonth(month.getUTCMonth() - 1);
+      renderMonth();
     });
-    window.addEventListener('storage', function (event) {
-      if (event.storageArea === localStorage && (event.key === preferenceKey || event.key === null)) {
-        displayEmbed(readPreference());
-      }
+    availability.querySelector('[data-month-forward]').addEventListener('click', function () {
+      month.setUTCMonth(month.getUTCMonth() + 1);
+      renderMonth();
     });
-    window.addEventListener('pageshow', function (event) {
-      if (event.persisted) displayEmbed(readPreference());
-    });
-    displayEmbed(readPreference());
+    renderMonth();
   }
-
-  var calendarSection = document.querySelector('[data-inline-embed="calendar"]');
-  if (calendarSection) {
-    var calendarFrame = calendarSection.querySelector('[data-embed-frame]');
-    var calendarLink = calendarSection.querySelector('[data-calendar-link]');
-    setupEmbedToggle(calendarSection, calendarFrame, function () {
-      calendarFrame.replaceChildren(createEmbedFrame(calendarLink.href, calendarFrame.dataset.frameTitle));
-    });
-  }
-
-  function setupFacebookReviews(section) {
-    var links = Array.from(section.querySelectorAll('.review-links li a'));
-    var grid = section.querySelector('[data-embed-frame]');
-    var embedWidth = 350;
-    var embedHeight = 440;
-    var locale = document.documentElement.lang === 'hu' ? 'hu_HU' : 'en_US';
-
-    function sizeReviewFrames() {
-      grid.querySelectorAll('iframe').forEach(function (iframe) {
-        var host = iframe.parentElement;
-        var width = host.clientWidth;
-        if (!width) return;
-        var scale = Math.min(1, width / embedWidth);
-        iframe.style.transform = 'scale(' + scale + ')';
-        iframe.style.marginInlineStart = (width - embedWidth * scale) / 2 + 'px';
-        host.style.height = Math.ceil(embedHeight * scale) + 'px';
-      });
-    }
-
-    setupEmbedToggle(section, grid, function () {
-      var reviews = document.createDocumentFragment();
-      links.forEach(function (post, index) {
-        var card = document.createElement('article');
-        card.className = 'review-card';
-        var host = document.createElement('div');
-        host.className = 'review-frame';
-        var url = new URL('https://www.facebook.com/plugins/post.php');
-        url.searchParams.set('href', post.href);
-        url.searchParams.set('show_text', 'true');
-        url.searchParams.set('width', String(embedWidth));
-        url.searchParams.set('locale', locale);
-        var iframe = createEmbedFrame(url, grid.dataset.frameTitle + ' ' + (index + 1));
-        iframe.width = embedWidth;
-        iframe.height = embedHeight;
-        iframe.allowFullscreen = true;
-        host.appendChild(iframe);
-        var directLink = post.cloneNode();
-        directLink.textContent = grid.dataset.linkTitle;
-        card.append(host, directLink);
-        reviews.appendChild(card);
-      });
-      grid.replaceChildren(reviews);
-      sizeReviewFrames();
-    });
-    if (window.ResizeObserver) new ResizeObserver(sizeReviewFrames).observe(grid);
-  }
-
-  var facebookSection = document.querySelector('[data-inline-embed="facebook"]');
-  if (facebookSection) setupFacebookReviews(facebookSection);
 
   /* ---------- FORMSPREE SUBMIT ---------- */
   var form = document.getElementById('contactForm');

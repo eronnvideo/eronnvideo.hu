@@ -947,8 +947,7 @@ a {
   gap: 12px 20px;
 }
 
-.site-link-panel a:not(.site-link-button),
-.review-links summary {
+.site-link-panel a:not(.site-link-button) {
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 0.2em;
@@ -973,44 +972,83 @@ a {
   background: #32343a;
 }
 
-.site-link-panel .embed-cookie-note {
-  margin: 12px 0 0;
+.availability-calendar {
+  max-width: 760px;
+  margin: clamp(16px, 3vw, 30px) auto 0;
+  padding: clamp(14px, 4vw, 32px);
+  border: 1px solid #e7e0d5;
+  border-radius: 20px;
+  background: #fbfaf7;
+  color: var(--ink);
+  font: 1rem/1.5 'Tenor Sans', sans-serif;
+}
+
+.availability-navigation {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.availability-navigation h3 {
+  margin: 0;
+  font-size: clamp(1.05rem, 3vw, 1.4rem);
+}
+
+.availability-navigation button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid #dad1c3;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--ink);
+  font: 1.5rem/1 'Tenor Sans', sans-serif;
+  cursor: pointer;
+}
+
+.availability-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(3px, 1vw, 8px);
+}
+
+.availability-weekday {
+  padding: 6px 0;
   color: #555962;
   font-size: 0.875rem;
 }
 
-[data-embed-toggle][hidden],
-[data-embed-content][hidden] {
-  display: none;
-}
-
-.calendar-embed {
-  max-width: 1000px;
-  margin: 18px auto 0;
-  overflow: hidden;
-  border: 1px solid #e7e0d5;
-  border-radius: 20px;
+.availability-days time {
+  display: grid;
+  min-height: clamp(36px, 7vw, 52px);
+  place-items: center;
+  border-radius: 9px;
   background: #fff;
-  box-shadow: 0 12px 30px rgba(18, 19, 22, 0.06);
 }
 
-.calendar-embed iframe {
-  display: block;
-  width: 100%;
-  height: 700px;
-  border: 0;
+.availability-days .availability-marked {
+  background: #e8dfcb;
+  font-weight: 700;
 }
 
-@media (max-width: 768px) {
-  .calendar-embed iframe {
-    height: 650px;
-  }
+.availability-legend,
+.availability-note {
+  font-size: 0.875rem;
 }
 
-@media (max-width: 480px) {
-  .calendar-embed iframe {
-    height: 520px;
-  }
+.availability-legend span {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 2px;
+  background: #e8dfcb;
+}
+
+.availability-calendar a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
 }
 
 /* ===== TERKEP (coverage) ===== */
@@ -1327,12 +1365,6 @@ a {
   margin-top: 16px;
 }
 
-.review-links summary {
-  width: fit-content;
-  margin: 0 auto;
-  cursor: pointer;
-}
-
 .review-links ul {
   display: flex;
   flex-wrap: wrap;
@@ -1341,44 +1373,6 @@ a {
   list-style: none;
   margin: 16px 0 0;
   padding: 0;
-}
-
-.reviews-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 315px), 1fr));
-  gap: clamp(12px, 2.5vw, 20px);
-  max-width: 1150px;
-  margin: 26px auto 0;
-}
-
-.review-card {
-  min-width: 0;
-  overflow: hidden;
-  border: 1px solid #e7e0d5;
-  border-radius: 18px;
-  background: #fff;
-  box-shadow: 0 8px 22px rgba(18, 19, 22, 0.06);
-}
-
-.review-frame {
-  overflow: hidden;
-}
-
-.review-frame iframe {
-  display: block;
-  max-width: none;
-  border: 0;
-  transform-origin: left top;
-}
-
-.review-card > a {
-  display: block;
-  padding: 12px 16px;
-  border-top: 1px solid #e7e0d5;
-  color: var(--ink);
-  font: 0.875rem/1.5 'Tenor Sans', sans-serif;
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
 }
 
 /* ===== COOKIE BANNER ===== */
