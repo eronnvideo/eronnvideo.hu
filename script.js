@@ -145,18 +145,35 @@
     var iframe = document.createElement('iframe');
     iframe.title = title;
     iframe.referrerPolicy = 'no-referrer';
+    iframe.loading = 'lazy';
     iframe.src = url.toString();
     return iframe;
   }
 
   function setupEmbedToggle(section, frameHost, loadFrame) {
+    var service = section.dataset.inlineEmbed;
+    var preferenceKey = 'eronnvideo_embed_' + service;
     var toggle = section.querySelector('[data-embed-toggle]');
     var content = section.querySelector('[data-embed-content]');
     var openLabel = toggle.textContent;
 
-    toggle.hidden = false;
-    toggle.addEventListener('click', function () {
-      var opening = content.hidden;
+    function readPreference() {
+      try {
+        var saved = JSON.parse(localStorage.getItem(preferenceKey));
+        if (saved && typeof saved.allowed === 'boolean') return saved.allowed;
+        // Older versions saved explicit service choices alongside the Ads choice.
+        var previous = readConsent();
+        if (!previous || typeof previous.choices[service] !== 'boolean') return false;
+        var allowed = previous.choices[service];
+        localStorage.setItem(preferenceKey, JSON.stringify({ allowed: allowed, savedAt: previous.savedAt }));
+        return allowed;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function displayEmbed(opening) {
+      if (content.hidden === !opening) return;
       content.hidden = !opening;
       toggle.setAttribute('aria-expanded', String(opening));
       toggle.textContent = opening ? toggle.dataset.closeLabel : openLabel;
@@ -165,7 +182,28 @@
       } else {
         frameHost.replaceChildren();
       }
+    }
+
+    toggle.addEventListener('click', function (event) {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      var opening = content.hidden;
+      try {
+        localStorage.setItem(preferenceKey, JSON.stringify({ allowed: opening, savedAt: new Date().toISOString() }));
+      } catch (e) {
+        // Keep the current page usable when browser storage is unavailable.
+      }
+      displayEmbed(opening);
     });
+    window.addEventListener('storage', function (event) {
+      if (event.storageArea === localStorage && (event.key === preferenceKey || event.key === null)) {
+        displayEmbed(readPreference());
+      }
+    });
+    window.addEventListener('pageshow', function (event) {
+      if (event.persisted) displayEmbed(readPreference());
+    });
+    displayEmbed(readPreference());
   }
 
   var calendarSection = document.querySelector('[data-inline-embed="calendar"]');
@@ -173,66 +211,55 @@
     var calendarFrame = calendarSection.querySelector('[data-embed-frame]');
     var calendarLink = calendarSection.querySelector('[data-calendar-link]');
     setupEmbedToggle(calendarSection, calendarFrame, function () {
-      var url = new URL(calendarLink.href);
-      if (calendarFrame.clientWidth < 500) url.searchParams.set('mode', 'AGENDA');
-      calendarFrame.replaceChildren(createEmbedFrame(url, calendarFrame.dataset.frameTitle));
+      calendarFrame.replaceChildren(createEmbedFrame(calendarLink.href, calendarFrame.dataset.frameTitle));
     });
   }
 
   function setupFacebookReviews(section) {
     var links = Array.from(section.querySelectorAll('.review-links li a'));
-    var frameHost = section.querySelector('[data-embed-frame]');
-    var previous = section.querySelector('[data-review-prev]');
-    var next = section.querySelector('[data-review-next]');
-    var position = section.querySelector('[data-review-position]');
-    var external = section.querySelector('[data-review-external]');
-    var active = 0;
-    var frameHeight = 500;
+    var grid = section.querySelector('[data-embed-frame]');
+    var embedWidth = 350;
+    var embedHeight = 440;
     var locale = document.documentElement.lang === 'hu' ? 'hu_HU' : 'en_US';
 
-    function showReview() {
-      var availableWidth = frameHost.clientWidth;
-      if (!availableWidth) return;
-      var embedWidth = availableWidth >= 500 ? 500 : 350;
-      var scale = Math.min(1, availableWidth / embedWidth);
-      var post = links[active];
-      var iframe = frameHost.firstElementChild;
-      var url = new URL('https://www.facebook.com/plugins/post.php');
-      url.searchParams.set('href', post.href);
-      url.searchParams.set('show_text', 'true');
-      url.searchParams.set('width', String(embedWidth));
-      url.searchParams.set('locale', locale);
+    function sizeReviewFrames() {
+      grid.querySelectorAll('iframe').forEach(function (iframe) {
+        var host = iframe.parentElement;
+        var width = host.clientWidth;
+        if (!width) return;
+        var scale = Math.min(1, width / embedWidth);
+        iframe.style.transform = 'scale(' + scale + ')';
+        iframe.style.marginInlineStart = (width - embedWidth * scale) / 2 + 'px';
+        host.style.height = Math.ceil(embedHeight * scale) + 'px';
+      });
+    }
 
-      if (!iframe || iframe.src !== url.href) {
-        iframe = createEmbedFrame(url, frameHost.dataset.frameTitle + ' ' + (active + 1));
+    setupEmbedToggle(section, grid, function () {
+      var reviews = document.createDocumentFragment();
+      links.forEach(function (post, index) {
+        var card = document.createElement('article');
+        card.className = 'review-card';
+        var host = document.createElement('div');
+        host.className = 'review-frame';
+        var url = new URL('https://www.facebook.com/plugins/post.php');
+        url.searchParams.set('href', post.href);
+        url.searchParams.set('show_text', 'true');
+        url.searchParams.set('width', String(embedWidth));
+        url.searchParams.set('locale', locale);
+        var iframe = createEmbedFrame(url, grid.dataset.frameTitle + ' ' + (index + 1));
         iframe.width = embedWidth;
-        iframe.height = frameHeight;
+        iframe.height = embedHeight;
         iframe.allowFullscreen = true;
-        frameHost.replaceChildren(iframe);
-      }
-      iframe.style.transform = 'scale(' + scale + ')';
-      iframe.style.marginInlineStart = (availableWidth - embedWidth * scale) / 2 + 'px';
-      frameHost.style.height = Math.ceil(frameHeight * scale) + 'px';
-      external.href = post.href;
-      position.textContent = (active + 1) + ' / ' + links.length;
-      previous.disabled = active === 0;
-      next.disabled = active === links.length - 1;
-    }
-
-    setupEmbedToggle(section, frameHost, showReview);
-    previous.addEventListener('click', function () {
-      active -= 1;
-      showReview();
+        host.appendChild(iframe);
+        var directLink = post.cloneNode();
+        directLink.textContent = grid.dataset.linkTitle;
+        card.append(host, directLink);
+        reviews.appendChild(card);
+      });
+      grid.replaceChildren(reviews);
+      sizeReviewFrames();
     });
-    next.addEventListener('click', function () {
-      active += 1;
-      showReview();
-    });
-    if (window.ResizeObserver) {
-      new ResizeObserver(function () {
-        if (frameHost.firstElementChild) showReview();
-      }).observe(frameHost);
-    }
+    if (window.ResizeObserver) new ResizeObserver(sizeReviewFrames).observe(grid);
   }
 
   var facebookSection = document.querySelector('[data-inline-embed="facebook"]');

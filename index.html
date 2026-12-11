@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="assets/leaflet/leaflet.css">
 
   <!-- Saját styles -->
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=20261211-3">
 
   <!-- Schema.org JSON-LD: LocalBusiness + Reviews -->
   <script type="application/ld+json">
@@ -327,11 +327,11 @@
     <div class="site-link-panel">
       <p>Megvan az esküvő dátuma? Írjátok meg, és visszajelzek az elérhetőségről.</p>
       <div class="site-link-actions">
-        <button class="site-link-button" type="button" data-embed-toggle data-close-label="Naptár bezárása" aria-controls="calendarEmbed" aria-describedby="calendarCookies" aria-expanded="false" hidden>Naptár betöltése</button>
+        <a class="site-link-button" href="https://calendar.google.com/calendar/embed?src=e749dacc2b30b4d7f85954bf426b1d315199a40261d617643d0c029951f7e88e%40group.calendar.google.com&amp;ctz=Europe%2FBudapest&amp;hl=hu&amp;mode=MONTH&amp;wkst=2&amp;showTitle=0&amp;showPrint=0&amp;showTz=0&amp;showCalendars=0&amp;showTabs=0" target="_blank" rel="noopener noreferrer" data-embed-toggle data-close-label="Naptár bezárása" aria-controls="calendarEmbed" aria-describedby="calendarCookies" aria-expanded="false">Naptár betöltése</a>
         <a href="#ajanlatkeres">Rákérdezek a dátumra</a>
         <a href="https://calendar.google.com/calendar/embed?src=e749dacc2b30b4d7f85954bf426b1d315199a40261d617643d0c029951f7e88e%40group.calendar.google.com&amp;ctz=Europe%2FBudapest&amp;hl=hu&amp;mode=MONTH&amp;wkst=2&amp;showTitle=0&amp;showPrint=0&amp;showTz=0&amp;showCalendars=0&amp;showTabs=0" data-calendar-link target="_blank" rel="noopener noreferrer">Megnyitás a Google Naptárban</a>
       </div>
-      <p class="embed-cookie-note" id="calendarCookies">A naptár betöltésekor a Google sütiket használhat.</p>
+      <p class="embed-cookie-note" id="calendarCookies">A Google sütiket használhat. A böngésző megjegyzi a választásodat.</p>
     </div>
     <div class="calendar-embed" id="calendarEmbed" data-embed-content hidden>
       <div data-embed-frame data-frame-title="Foglalt esküvői dátumok"></div>
@@ -463,10 +463,10 @@
     <div class="site-link-panel">
       <p>Olvassatok bele, mit írtak a korábbi párok a Facebookon.</p>
       <div class="site-link-actions">
-        <button class="site-link-button" type="button" data-embed-toggle data-close-label="Facebook-vélemények bezárása" aria-controls="facebookEmbed" aria-describedby="facebookCookies" aria-expanded="false" hidden>Facebook-vélemények betöltése</button>
+        <a class="site-link-button" href="https://www.facebook.com/eronnvideo" target="_blank" rel="noopener noreferrer" data-embed-toggle data-close-label="Facebook-vélemények bezárása" aria-controls="facebookEmbed" aria-describedby="facebookCookies" aria-expanded="false">Facebook-vélemények betöltése</a>
         <a href="https://www.facebook.com/eronnvideo" target="_blank" rel="noopener noreferrer">Eronnvideo a Facebookon</a>
       </div>
-      <p class="embed-cookie-note" id="facebookCookies">A vélemények betöltésekor a Meta sütiket használhat.</p>
+      <p class="embed-cookie-note" id="facebookCookies">A Facebook sütiket használhat. A böngésző megjegyzi a választásodat.</p>
       <details class="review-links">
         <summary>Korábbi visszajelzések</summary>
         <ul>
@@ -489,15 +489,7 @@
         </ul>
       </details>
     </div>
-    <div class="facebook-embed" id="facebookEmbed" data-embed-content hidden>
-      <div class="review-navigation" aria-label="Facebook-vélemény">
-        <button class="cookie-btn cookie-btn-decline" type="button" data-review-prev>Előző</button>
-        <span data-review-position aria-live="polite" aria-atomic="true"></span>
-        <button class="cookie-btn cookie-btn-decline" type="button" data-review-next>Következő</button>
-      </div>
-      <div class="facebook-embed-frame" data-embed-frame data-frame-title="Facebook-vélemény"></div>
-      <a class="review-external" data-review-external target="_blank" rel="noopener noreferrer">Elolvasom a Facebookon</a>
-    </div>
+    <div class="reviews-grid" id="facebookEmbed" data-embed-content data-embed-frame data-frame-title="Facebook-vélemény" data-link-title="Megnyitás Facebookon" hidden></div>
   </section>
 
   <!-- ===== INFORMACIOK ===== -->
@@ -607,6 +599,6 @@
   <script src="assets/leaflet/leaflet.js" defer></script>
   <script src="assets/map-basemap.js" defer></script>
   <script src="assets/map-data.js" defer></script>
-  <script src="script.js" defer></script>
+  <script src="script.js?v=20261211-3" defer></script>
 </body>
 </html>

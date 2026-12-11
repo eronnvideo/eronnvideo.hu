@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="../assets/leaflet/leaflet.css">
 
   <!-- Site styles -->
-  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../styles.css?v=20261211-3">
 
   <!-- Schema.org JSON-LD: LocalBusiness + Reviews -->
   <script type="application/ld+json">
@@ -327,11 +327,11 @@
     <div class="site-link-panel">
       <p>Have a date in mind? Send it with your enquiry and I’ll confirm availability.</p>
       <div class="site-link-actions">
-        <button class="site-link-button" type="button" data-embed-toggle data-close-label="Close calendar" aria-controls="calendarEmbed" aria-describedby="calendarCookies" aria-expanded="false" hidden>Load calendar</button>
+        <a class="site-link-button" href="https://calendar.google.com/calendar/embed?src=e749dacc2b30b4d7f85954bf426b1d315199a40261d617643d0c029951f7e88e%40group.calendar.google.com&amp;ctz=Europe%2FBudapest&amp;hl=en&amp;mode=MONTH&amp;wkst=2&amp;showTitle=0&amp;showPrint=0&amp;showTz=0&amp;showCalendars=0&amp;showTabs=0" target="_blank" rel="noopener noreferrer" data-embed-toggle data-close-label="Close calendar" aria-controls="calendarEmbed" aria-describedby="calendarCookies" aria-expanded="false">Load calendar</a>
         <a href="#ajanlatkeres">Ask about a date</a>
         <a href="https://calendar.google.com/calendar/embed?src=e749dacc2b30b4d7f85954bf426b1d315199a40261d617643d0c029951f7e88e%40group.calendar.google.com&amp;ctz=Europe%2FBudapest&amp;hl=en&amp;mode=MONTH&amp;wkst=2&amp;showTitle=0&amp;showPrint=0&amp;showTz=0&amp;showCalendars=0&amp;showTabs=0" data-calendar-link target="_blank" rel="noopener noreferrer">Open Google Calendar</a>
       </div>
-      <p class="embed-cookie-note" id="calendarCookies">Google may use cookies when you load the calendar.</p>
+      <p class="embed-cookie-note" id="calendarCookies">Google may use cookies. This browser remembers your choice.</p>
     </div>
     <div class="calendar-embed" id="calendarEmbed" data-embed-content hidden>
       <div data-embed-frame data-frame-title="Booked wedding dates"></div>
@@ -463,10 +463,10 @@
     <div class="site-link-panel">
       <p>Read feedback from couples on Facebook.</p>
       <div class="site-link-actions">
-        <button class="site-link-button" type="button" data-embed-toggle data-close-label="Close Facebook reviews" aria-controls="facebookEmbed" aria-describedby="facebookCookies" aria-expanded="false" hidden>Load Facebook reviews</button>
+        <a class="site-link-button" href="https://www.facebook.com/eronnvideo" target="_blank" rel="noopener noreferrer" data-embed-toggle data-close-label="Close Facebook reviews" aria-controls="facebookEmbed" aria-describedby="facebookCookies" aria-expanded="false">Load Facebook reviews</a>
         <a href="https://www.facebook.com/eronnvideo" target="_blank" rel="noopener noreferrer">Eronnvideo on Facebook</a>
       </div>
-      <p class="embed-cookie-note" id="facebookCookies">Meta may use cookies when you load the reviews.</p>
+      <p class="embed-cookie-note" id="facebookCookies">Facebook may use cookies. This browser remembers your choice.</p>
       <details class="review-links">
         <summary>Individual reviews</summary>
         <ul>
@@ -489,15 +489,7 @@
         </ul>
       </details>
     </div>
-    <div class="facebook-embed" id="facebookEmbed" data-embed-content hidden>
-      <div class="review-navigation" aria-label="Facebook review">
-        <button class="cookie-btn cookie-btn-decline" type="button" data-review-prev>Previous</button>
-        <span data-review-position aria-live="polite" aria-atomic="true"></span>
-        <button class="cookie-btn cookie-btn-decline" type="button" data-review-next>Next</button>
-      </div>
-      <div class="facebook-embed-frame" data-embed-frame data-frame-title="Facebook review"></div>
-      <a class="review-external" data-review-external target="_blank" rel="noopener noreferrer">Read on Facebook</a>
-    </div>
+    <div class="reviews-grid" id="facebookEmbed" data-embed-content data-embed-frame data-frame-title="Facebook review" data-link-title="Open on Facebook" hidden></div>
   </section>
 
   <!-- ===== INFORMACIOK ===== -->
@@ -607,6 +599,6 @@
   <script src="../assets/leaflet/leaflet.js" defer></script>
   <script src="../assets/map-basemap.js" defer></script>
   <script src="../assets/map-data.js" defer></script>
-  <script src="../script.js" defer></script>
+  <script src="../script.js?v=20261211-3" defer></script>
 </body>
 </html>
