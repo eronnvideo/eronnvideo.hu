@@ -62997,18 +62997,50 @@
 };
 
 function createWeddingMap(surface) {
+  const locale = document.documentElement.lang === 'en' ? 'en' : 'hu';
   const map = L.map(surface, {
-    scrollWheelZoom: false
+    scrollWheelZoom: false,
+    minZoom: 5,
+    maxZoom: 10,
+    maxBounds: [[43, 13], [51, 25]],
+    zoomControl: false
   });
 
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 12,
-    minZoom: 6,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+  L.control.zoom({
+    zoomInTitle: locale === 'hu' ? 'Nagyítás' : 'Zoom in',
+    zoomOutTitle: locale === 'hu' ? 'Kicsinyítés' : 'Zoom out'
+  }).addTo(map);
+
+  const mainLayer = L.geoJSON(isochroneData, {
+    style: {
+      color: 'rgba(201, 167, 105, 0.85)',       /* arany kontúr */
+      weight: 1.4,
+      fillColor: 'rgba(251, 237, 213, 0.60)',   /* nagyon halvány arany */
+      fillOpacity: 0.55                         /* finom, elegáns */
+    }
+  });
+  const coverageBounds = mainLayer.getBounds();
+  function fitCoverage() {
+    map.fitBounds(coverageBounds, { padding: [14, 14], animate: false });
+  }
+  fitCoverage();
+
+  L.geoJSON(weddingBaseMap.boundaries, {
+    interactive: false,
+    style: function (feature) {
+      const water = feature.properties.kind === 'water';
+      return {
+        color: water ? '#9eb6c5' : '#c9c4b8',
+        fillColor: water ? '#ccdae2' : '#f8f6f0',
+        fillOpacity: 1,
+        weight: 1
+      };
+    },
+    attribution: 'Made with <a href="https://www.naturalearthdata.com/">Natural Earth</a>'
   }).addTo(map);
 
   /* HALVÁNY KÉK AURA – prémium, visszafogott glow */
-  const auraLayer = L.geoJSON(isochroneData, {
+  L.geoJSON(isochroneData, {
     style: {
       color: 'rgba(168, 195, 232, 0.40)', /* halvány elegáns kék */
       weight: 12,
@@ -63017,16 +63049,25 @@ function createWeddingMap(surface) {
   }).addTo(map);
 
   /* ARANY KITÖLTÉS + ARANY KONTÚR – letisztult, finom */
-  const mainLayer = L.geoJSON(isochroneData, {
-    style: {
-      color: 'rgba(201, 167, 105, 0.85)',       /* arany kontúr */
-      weight: 1.4,
-      fillColor: 'rgba(251, 237, 213, 0.60)',   /* nagyon halvány arany */
-      fillOpacity: 0.55                         /* finom, elegáns */
-    }
-  }).addTo(map);
+  mainLayer.addTo(map);
 
-  /* TÉRKÉPET IGAZÍTJA A POLYGONHOZ */
-  map.fitBounds(mainLayer.getBounds());
-  return map;
+  weddingBaseMap.cities.forEach(function (city) {
+    const labelOnLeft = city.en === 'Vienna';
+    L.circleMarker([city.latitude, city.longitude], {
+      radius: 2.5,
+      stroke: false,
+      fillColor: '#5e564c',
+      fillOpacity: 1,
+      interactive: false
+    }).bindTooltip(city[locale], {
+      permanent: true,
+      direction: labelOnLeft ? 'left' : 'right',
+      offset: [labelOnLeft ? -4 : 4, 0],
+      className: 'coverage-city-label'
+    }).addTo(map);
+  });
+  map.on('resize', fitCoverage);
 }
+
+const weddingMap = document.getElementById('wedding-map');
+if (weddingMap && window.L && typeof weddingBaseMap !== 'undefined') createWeddingMap(weddingMap);

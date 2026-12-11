@@ -1,6 +1,6 @@
 /* =========================================================
    ERONNVIDEO.HU — script.js
-   Cookie preferences, external embeds, Formspree and Google Ads
+   Cookie preferences, Formspree and Google Ads
    ========================================================= */
 
 (function () {
@@ -27,121 +27,37 @@
   var CONSENT_KEY = 'eronnvideo_consent_v2';
   var GOOGLE_ADS_ID = 'AW-11565926237';
   var banner = document.getElementById('cookieBanner');
-  var consentInputs = Array.from(document.querySelectorAll('[data-cookie-category]'));
+  var preferencesButton = document.getElementById('cookiePreferences');
   var consent = readConsent();
-  var preferencesTrigger = null;
+  var returnFocus = false;
   var adsAllowed = false;
   var googleTagStarted = false;
-  var map = null;
 
   function readConsent() {
     try {
       var saved = JSON.parse(localStorage.getItem(CONSENT_KEY));
       return saved && typeof saved.savedAt === 'string' && saved.choices &&
-        consentInputs.every(function (input) {
-          return typeof saved.choices[input.dataset.cookieCategory] === 'boolean';
-        }) ? saved : null;
+        typeof saved.choices.ads === 'boolean' ? saved : null;
     } catch (e) {
       return null;
     }
   }
 
-  function hasConsent(category) {
-    return !!consent && consent.choices[category] === true;
-  }
-
-  function updateFacebookEmbeds() {
-    var allowed = hasConsent('facebook');
-    document.querySelectorAll('.review-card').forEach(function (card) {
-      var src = card.getAttribute('data-fb-src');
-      if (!src) return;
-      var placeholder = card.querySelector('.review-placeholder');
-      var existingIframe = card.querySelector('.review-frame');
-      if (placeholder) placeholder.hidden = allowed;
-      if (!allowed) {
-        if (existingIframe) existingIframe.remove();
-        return;
-      }
-      if (existingIframe) return;
-
-      var iframe = document.createElement('iframe');
-      iframe.className = 'review-frame';
-      iframe.setAttribute('src', src);
-      iframe.setAttribute('scrolling', 'no');
-      iframe.setAttribute('loading', 'lazy');
-      iframe.setAttribute('frameborder', '0');
-      iframe.setAttribute(
-        'allow',
-        'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share'
-      );
-      card.appendChild(iframe);
-    });
-  }
-
-  function updateOptionalEmbeds() {
-    document.querySelectorAll('[data-optional-embed]').forEach(function (container) {
-      var allowed = hasConsent(container.dataset.optionalEmbed);
-      var preview = container.querySelector('button[data-cookie-settings]');
-      var iframe = container.querySelector('iframe');
-
-      preview.hidden = allowed;
-      if (allowed && !iframe) {
-        container.appendChild(container.querySelector('template').content.cloneNode(true));
-      }
-      if (!allowed && iframe) iframe.remove();
-    });
-  }
-
-  function updateMap() {
-    var surface = document.getElementById('wedding-map-surface');
-    if (!surface || !window.L || typeof window.createWeddingMap !== 'function') return;
-
-    var preview = document.getElementById('wedding-map-preview');
-    var allowed = hasConsent('map');
-    preview.hidden = allowed;
-    surface.hidden = !allowed;
-    if (allowed && !map) map = window.createWeddingMap(surface);
-    if (!allowed && map) {
-      map.remove();
-      map = null;
-    }
-  }
-
-  function applyPreferences() {
-    updateAdsConsent();
-    updateFacebookEmbeds();
-    updateOptionalEmbeds();
-    updateMap();
-  }
-
   function showBanner() {
-    consentInputs.forEach(function (input) {
-      input.checked = hasConsent(input.dataset.cookieCategory);
-    });
     banner.classList.add('show');
   }
 
-  function savePreferences(rejectAll) {
-    var choices = {};
-    consentInputs.forEach(function (input) {
-      choices[input.dataset.cookieCategory] = !rejectAll && input.checked;
-    });
-    consent = { choices: choices, savedAt: new Date().toISOString() };
+  function savePreferences(allowed) {
+    consent = { choices: { ads: allowed }, savedAt: new Date().toISOString() };
     try {
       localStorage.setItem(CONSENT_KEY, JSON.stringify(consent));
     } catch (e) {
       // The preference still applies for this page if browser storage is unavailable.
     }
-    applyPreferences();
+    updateAdsConsent();
     banner.classList.remove('show');
-    if (preferencesTrigger) {
-      var target = preferencesTrigger;
-      if (target.hidden) {
-        target = target.parentElement.querySelector('iframe, #wedding-map-surface');
-      }
-      if (target) target.focus({ preventScroll: true });
-      preferencesTrigger = null;
-    }
+    if (returnFocus) preferencesButton.focus({ preventScroll: true });
+    returnFocus = false;
   }
 
   /* ---------- GOOGLE ADS (BASIC CONSENT MODE V2) ---------- */
@@ -158,7 +74,7 @@
   });
 
   function updateAdsConsent() {
-    var allowed = hasConsent('ads');
+    var allowed = !!consent && consent.choices.ads;
     if (adsAllowed === allowed) return;
     adsAllowed = allowed;
     gtag('consent', 'update', {
@@ -193,24 +109,20 @@
   }
 
   if (banner) {
-    applyPreferences();
+    updateAdsConsent();
     if (!consent || window.location.hash === '#cookiePreferences') showBanner();
 
-    document.querySelectorAll('[data-cookie-settings]').forEach(function (button) {
-      button.addEventListener('click', function () {
-        preferencesTrigger = button;
-        showBanner();
-        var input = consentInputs.find(function (item) {
-          return item.dataset.cookieCategory === button.dataset.cookieSettings;
-        });
-        (input || consentInputs[0]).focus();
-      });
+    var declineButton = document.getElementById('cookieDecline');
+    preferencesButton.addEventListener('click', function () {
+      returnFocus = true;
+      showBanner();
+      declineButton.focus();
     });
     document.getElementById('cookieAccept').addEventListener('click', function () {
-      savePreferences(false);
-    });
-    document.getElementById('cookieDecline').addEventListener('click', function () {
       savePreferences(true);
+    });
+    declineButton.addEventListener('click', function () {
+      savePreferences(false);
     });
     window.addEventListener('storage', function (event) {
       if (event.storageArea === localStorage && (event.key === CONSENT_KEY || event.key === null)) {
@@ -224,8 +136,8 @@
 
   function refreshPreferences() {
     consent = readConsent();
-    applyPreferences();
-    if (!consent || banner.classList.contains('show')) showBanner();
+    updateAdsConsent();
+    if (!consent) showBanner();
   }
 
   /* ---------- FORMSPREE SUBMIT ---------- */
