@@ -320,16 +320,21 @@
   </section>
 
   <!-- ===== NAPTAR ===== -->
-  <section id="elerhetoseg" class="calendar-section">
+  <section id="elerhetoseg" class="calendar-section" data-inline-embed="calendar">
     <div class="section-title-wrap">
       <h2 class="lux-title">Available Dates</h2>
     </div>
     <div class="site-link-panel">
       <p>Have a date in mind? Send it with your enquiry and I’ll confirm availability.</p>
       <div class="site-link-actions">
-        <a class="site-link-button" href="#ajanlatkeres">Ask about a date</a>
-        <a href="https://calendar.google.com/calendar/embed?src=e749dacc2b30b4d7f85954bf426b1d315199a40261d617643d0c029951f7e88e%40group.calendar.google.com&amp;ctz=Europe%2FBudapest&amp;hl=en&amp;mode=MONTH&amp;wkst=2&amp;showTitle=0&amp;showPrint=0&amp;showTz=0&amp;showCalendars=0&amp;showTabs=0" target="_blank" rel="noopener noreferrer">Booked dates in Google Calendar</a>
+        <button class="site-link-button" type="button" data-embed-toggle data-close-label="Close calendar" aria-controls="calendarEmbed" aria-describedby="calendarCookies" aria-expanded="false" hidden>Load calendar</button>
+        <a href="#ajanlatkeres">Ask about a date</a>
+        <a href="https://calendar.google.com/calendar/embed?src=e749dacc2b30b4d7f85954bf426b1d315199a40261d617643d0c029951f7e88e%40group.calendar.google.com&amp;ctz=Europe%2FBudapest&amp;hl=en&amp;mode=MONTH&amp;wkst=2&amp;showTitle=0&amp;showPrint=0&amp;showTz=0&amp;showCalendars=0&amp;showTabs=0" data-calendar-link target="_blank" rel="noopener noreferrer">Open Google Calendar</a>
       </div>
+      <p class="embed-cookie-note" id="calendarCookies">Google may use cookies when you load the calendar.</p>
+    </div>
+    <div class="calendar-embed" id="calendarEmbed" data-embed-content hidden>
+      <div data-embed-frame data-frame-title="Booked wedding dates"></div>
     </div>
   </section>
 
@@ -450,14 +455,18 @@
   </section>
 
   <!-- ===== VELEMENYEK (FB iframes via cookie consent) ===== -->
-  <section id="velemenyek" class="reviews-section">
+  <section id="velemenyek" class="reviews-section" data-inline-embed="facebook">
     <div class="section-title-wrap">
       <h2 class="lux-title">Reviews</h2>
     </div>
 
     <div class="site-link-panel">
       <p>Read feedback from couples on Facebook.</p>
-      <a class="site-link-button" href="https://www.facebook.com/eronnvideo" target="_blank" rel="noopener noreferrer">Eronnvideo on Facebook</a>
+      <div class="site-link-actions">
+        <button class="site-link-button" type="button" data-embed-toggle data-close-label="Close Facebook reviews" aria-controls="facebookEmbed" aria-describedby="facebookCookies" aria-expanded="false" hidden>Load Facebook reviews</button>
+        <a href="https://www.facebook.com/eronnvideo" target="_blank" rel="noopener noreferrer">Eronnvideo on Facebook</a>
+      </div>
+      <p class="embed-cookie-note" id="facebookCookies">Meta may use cookies when you load the reviews.</p>
       <details class="review-links">
         <summary>Individual reviews</summary>
         <ul>
@@ -479,6 +488,15 @@
           <li><a href="https://www.facebook.com/xenia.zombori/posts/pfbid02hyG33brfpr3PjvFCpHX756cyLhdA5kQxspBv3RMn3mLgdWzkGe5N3JmqX4KSBp3Nl" target="_blank" rel="noopener noreferrer">Review 16</a></li>
         </ul>
       </details>
+    </div>
+    <div class="facebook-embed" id="facebookEmbed" data-embed-content hidden>
+      <div class="review-navigation" aria-label="Facebook review">
+        <button class="cookie-btn cookie-btn-decline" type="button" data-review-prev>Previous</button>
+        <span data-review-position aria-live="polite" aria-atomic="true"></span>
+        <button class="cookie-btn cookie-btn-decline" type="button" data-review-next>Next</button>
+      </div>
+      <div class="facebook-embed-frame" data-embed-frame data-frame-title="Facebook review"></div>
+      <a class="review-external" data-review-external target="_blank" rel="noopener noreferrer">Read on Facebook</a>
     </div>
   </section>
 
@@ -579,7 +597,7 @@
 
   <!-- ===== COOKIE BANNER ===== -->
   <div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Google Ads measurement">
-    <p class="cookie-banner-text">Allow Google Ads measurement? It helps me see how many enquiries came from an ad. Google may use cookies. <a href="privacy.html">Privacy and cookie notice</a>.</p>
+    <p class="cookie-banner-text">Allow Google Ads cookies for ad measurement? <a href="privacy.html">Privacy and cookie notice</a>.</p>
     <div class="cookie-banner-buttons">
       <button id="cookieDecline" class="cookie-btn cookie-btn-decline" type="button">Decline</button>
       <button id="cookieAccept" class="cookie-btn cookie-btn-accept" type="button">Allow measurement</button>

@@ -320,16 +320,21 @@
   </section>
 
   <!-- ===== NAPTAR ===== -->
-  <section id="elerhetoseg" class="calendar-section">
+  <section id="elerhetoseg" class="calendar-section" data-inline-embed="calendar">
     <div class="section-title-wrap">
       <h2 class="lux-title">Elérhető Dátumok</h2>
     </div>
     <div class="site-link-panel">
       <p>Megvan az esküvő dátuma? Írjátok meg, és visszajelzek az elérhetőségről.</p>
       <div class="site-link-actions">
-        <a class="site-link-button" href="#ajanlatkeres">Rákérdezek a dátumra</a>
-        <a href="https://calendar.google.com/calendar/embed?src=e749dacc2b30b4d7f85954bf426b1d315199a40261d617643d0c029951f7e88e%40group.calendar.google.com&amp;ctz=Europe%2FBudapest&amp;hl=hu&amp;mode=MONTH&amp;wkst=2&amp;showTitle=0&amp;showPrint=0&amp;showTz=0&amp;showCalendars=0&amp;showTabs=0" target="_blank" rel="noopener noreferrer">Foglalt napok a Google Naptárban</a>
+        <button class="site-link-button" type="button" data-embed-toggle data-close-label="Naptár bezárása" aria-controls="calendarEmbed" aria-describedby="calendarCookies" aria-expanded="false" hidden>Naptár betöltése</button>
+        <a href="#ajanlatkeres">Rákérdezek a dátumra</a>
+        <a href="https://calendar.google.com/calendar/embed?src=e749dacc2b30b4d7f85954bf426b1d315199a40261d617643d0c029951f7e88e%40group.calendar.google.com&amp;ctz=Europe%2FBudapest&amp;hl=hu&amp;mode=MONTH&amp;wkst=2&amp;showTitle=0&amp;showPrint=0&amp;showTz=0&amp;showCalendars=0&amp;showTabs=0" data-calendar-link target="_blank" rel="noopener noreferrer">Megnyitás a Google Naptárban</a>
       </div>
+      <p class="embed-cookie-note" id="calendarCookies">A naptár betöltésekor a Google sütiket használhat.</p>
+    </div>
+    <div class="calendar-embed" id="calendarEmbed" data-embed-content hidden>
+      <div data-embed-frame data-frame-title="Foglalt esküvői dátumok"></div>
     </div>
   </section>
 
@@ -450,14 +455,18 @@
   </section>
 
   <!-- ===== VELEMENYEK (FB iframes via cookie consent) ===== -->
-  <section id="velemenyek" class="reviews-section">
+  <section id="velemenyek" class="reviews-section" data-inline-embed="facebook">
     <div class="section-title-wrap">
       <h2 class="lux-title">Vélemények</h2>
     </div>
 
     <div class="site-link-panel">
       <p>Olvassatok bele, mit írtak a korábbi párok a Facebookon.</p>
-      <a class="site-link-button" href="https://www.facebook.com/eronnvideo" target="_blank" rel="noopener noreferrer">Eronnvideo a Facebookon</a>
+      <div class="site-link-actions">
+        <button class="site-link-button" type="button" data-embed-toggle data-close-label="Facebook-vélemények bezárása" aria-controls="facebookEmbed" aria-describedby="facebookCookies" aria-expanded="false" hidden>Facebook-vélemények betöltése</button>
+        <a href="https://www.facebook.com/eronnvideo" target="_blank" rel="noopener noreferrer">Eronnvideo a Facebookon</a>
+      </div>
+      <p class="embed-cookie-note" id="facebookCookies">A vélemények betöltésekor a Meta sütiket használhat.</p>
       <details class="review-links">
         <summary>Korábbi visszajelzések</summary>
         <ul>
@@ -479,6 +488,15 @@
           <li><a href="https://www.facebook.com/xenia.zombori/posts/pfbid02hyG33brfpr3PjvFCpHX756cyLhdA5kQxspBv3RMn3mLgdWzkGe5N3JmqX4KSBp3Nl" target="_blank" rel="noopener noreferrer">16. vélemény</a></li>
         </ul>
       </details>
+    </div>
+    <div class="facebook-embed" id="facebookEmbed" data-embed-content hidden>
+      <div class="review-navigation" aria-label="Facebook-vélemény">
+        <button class="cookie-btn cookie-btn-decline" type="button" data-review-prev>Előző</button>
+        <span data-review-position aria-live="polite" aria-atomic="true"></span>
+        <button class="cookie-btn cookie-btn-decline" type="button" data-review-next>Következő</button>
+      </div>
+      <div class="facebook-embed-frame" data-embed-frame data-frame-title="Facebook-vélemény"></div>
+      <a class="review-external" data-review-external target="_blank" rel="noopener noreferrer">Elolvasom a Facebookon</a>
     </div>
   </section>
 
@@ -579,7 +597,7 @@
 
   <!-- ===== COOKIE BANNER ===== -->
   <div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Google Ads mérés">
-    <p class="cookie-banner-text">Engedélyezed a Google Ads mérést? Így látom, hány ajánlatkérés érkezett hirdetésből. A Google sütiket használhat. <a href="adatkezeles.html">Adatkezelési és sütitájékoztató</a>.</p>
+    <p class="cookie-banner-text">Engedélyezed a Google Ads sütijeit a hirdetésméréshez? <a href="adatkezeles.html">Adatkezelési és sütitájékoztató</a>.</p>
     <div class="cookie-banner-buttons">
       <button id="cookieDecline" class="cookie-btn cookie-btn-decline" type="button">Elutasítom</button>
       <button id="cookieAccept" class="cookie-btn cookie-btn-accept" type="button">Engedélyezem</button>
