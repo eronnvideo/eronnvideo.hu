@@ -62996,14 +62996,15 @@
   ]
 };
 
-  const map = L.map('wedding-map', {
+function createWeddingMap(surface) {
+  const map = L.map(surface, {
     scrollWheelZoom: false
   });
 
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 12,
     minZoom: 6,
-    attribution: ''
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   }).addTo(map);
 
   /* HALVÁNY KÉK AURA – prémium, visszafogott glow */
@@ -63027,3 +63028,5 @@
 
   /* TÉRKÉPET IGAZÍTJA A POLYGONHOZ */
   map.fitBounds(mainLayer.getBounds());
+  return map;
+}

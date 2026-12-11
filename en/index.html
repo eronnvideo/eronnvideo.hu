@@ -30,13 +30,8 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="../assets/images/logo.png">
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Tenor+Sans&display=swap" rel="stylesheet">
-
-  <!-- Leaflet CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+  <link rel="stylesheet" href="../assets/fonts/fonts.css">
+  <link rel="stylesheet" href="../assets/leaflet/leaflet.css">
 
   <!-- Site styles -->
   <link rel="stylesheet" href="../styles.css">
@@ -151,11 +146,16 @@
 
         <article class="pf-card">
           <div class="pf-video-wrap">
-            <div class="pf-video-frame">
-              <iframe src="https://www.youtube.com/embed/MjeHnNh0HDc?rel=0"
-                title="Gabriella and Bence wedding film"
-                allowfullscreen loading="lazy"></iframe>
-              <span class="pf-play-icon"></span>
+            <div class="pf-video-frame" data-optional-embed="youtube">
+              <button type="button" class="embed-video-preview" data-cookie-settings="youtube" aria-controls="cookieBanner" aria-label="Allow YouTube videos. Gabriella and Bence wedding film">
+                <img src="../assets/video-posters/MjeHnNh0HDc.jpg" alt="" loading="lazy">
+                <span class="pf-play-icon" aria-hidden="true"></span>
+                <span class="embed-video-label">Allow YouTube videos</span>
+              </button>
+              <template>
+                <iframe src="https://www.youtube-nocookie.com/embed/MjeHnNh0HDc?rel=0"
+                  title="Gabriella and Bence wedding film" allowfullscreen loading="lazy"></iframe>
+              </template>
             </div>
           </div>
           <h3 class="pf-name">Gabriella &amp; Bence</h3>
@@ -163,11 +163,16 @@
 
         <article class="pf-card">
           <div class="pf-video-wrap">
-            <div class="pf-video-frame">
-              <iframe src="https://www.youtube.com/embed/eKNTt42kiek?rel=0"
-                title="Barbi and Peti wedding film"
-                allowfullscreen loading="lazy"></iframe>
-              <span class="pf-play-icon"></span>
+            <div class="pf-video-frame" data-optional-embed="youtube">
+              <button type="button" class="embed-video-preview" data-cookie-settings="youtube" aria-controls="cookieBanner" aria-label="Allow YouTube videos. Barbi and Peti wedding film">
+                <img src="../assets/video-posters/eKNTt42kiek.jpg" alt="" loading="lazy">
+                <span class="pf-play-icon" aria-hidden="true"></span>
+                <span class="embed-video-label">Allow YouTube videos</span>
+              </button>
+              <template>
+                <iframe src="https://www.youtube-nocookie.com/embed/eKNTt42kiek?rel=0"
+                  title="Barbi and Peti wedding film" allowfullscreen loading="lazy"></iframe>
+              </template>
             </div>
           </div>
           <h3 class="pf-name">Barbi &amp; Peti</h3>
@@ -175,11 +180,16 @@
 
         <article class="pf-card">
           <div class="pf-video-wrap">
-            <div class="pf-video-frame">
-              <iframe src="https://www.youtube.com/embed/gUJsA5LvF0Q?rel=0"
-                title="Noemi and Sandor wedding film"
-                allowfullscreen loading="lazy"></iframe>
-              <span class="pf-play-icon"></span>
+            <div class="pf-video-frame" data-optional-embed="youtube">
+              <button type="button" class="embed-video-preview" data-cookie-settings="youtube" aria-controls="cookieBanner" aria-label="Allow YouTube videos. Noemi and Sandor wedding film">
+                <img src="../assets/video-posters/gUJsA5LvF0Q.jpg" alt="" loading="lazy">
+                <span class="pf-play-icon" aria-hidden="true"></span>
+                <span class="embed-video-label">Allow YouTube videos</span>
+              </button>
+              <template>
+                <iframe src="https://www.youtube-nocookie.com/embed/gUJsA5LvF0Q?rel=0"
+                  title="Noemi and Sandor wedding film" allowfullscreen loading="lazy"></iframe>
+              </template>
             </div>
           </div>
           <h3 class="pf-name">Noémi &amp; Sándor</h3>
@@ -187,11 +197,16 @@
 
         <article class="pf-card">
           <div class="pf-video-wrap">
-            <div class="pf-video-frame">
-              <iframe src="https://www.youtube.com/embed/csWpaIX1Ex0?rel=0"
-                title="Zsuzsi and Gyula wedding film"
-                allowfullscreen loading="lazy"></iframe>
-              <span class="pf-play-icon"></span>
+            <div class="pf-video-frame" data-optional-embed="youtube">
+              <button type="button" class="embed-video-preview" data-cookie-settings="youtube" aria-controls="cookieBanner" aria-label="Allow YouTube videos. Zsuzsi and Gyula wedding film">
+                <img src="../assets/video-posters/csWpaIX1Ex0.jpg" alt="" loading="lazy">
+                <span class="pf-play-icon" aria-hidden="true"></span>
+                <span class="embed-video-label">Allow YouTube videos</span>
+              </button>
+              <template>
+                <iframe src="https://www.youtube-nocookie.com/embed/csWpaIX1Ex0?rel=0"
+                  title="Zsuzsi and Gyula wedding film" allowfullscreen loading="lazy"></iframe>
+              </template>
             </div>
           </div>
           <h3 class="pf-name">Zsuzsi &amp; Gyula</h3>
@@ -199,11 +214,16 @@
 
         <article class="pf-card">
           <div class="pf-video-wrap">
-            <div class="pf-video-frame">
-              <iframe src="https://www.youtube.com/embed/FRpxVQsVf-4?rel=0"
-                title="Fanni and Geri wedding film"
-                allowfullscreen loading="lazy"></iframe>
-              <span class="pf-play-icon"></span>
+            <div class="pf-video-frame" data-optional-embed="youtube">
+              <button type="button" class="embed-video-preview" data-cookie-settings="youtube" aria-controls="cookieBanner" aria-label="Allow YouTube videos. Fanni and Geri wedding film">
+                <img src="../assets/video-posters/FRpxVQsVf-4.jpg" alt="" loading="lazy">
+                <span class="pf-play-icon" aria-hidden="true"></span>
+                <span class="embed-video-label">Allow YouTube videos</span>
+              </button>
+              <template>
+                <iframe src="https://www.youtube-nocookie.com/embed/FRpxVQsVf-4?rel=0"
+                  title="Fanni and Geri wedding film" allowfullscreen loading="lazy"></iframe>
+              </template>
             </div>
           </div>
           <h3 class="pf-name">Fanni &amp; Geri</h3>
@@ -211,11 +231,16 @@
 
         <article class="pf-card">
           <div class="pf-video-wrap">
-            <div class="pf-video-frame">
-              <iframe src="https://www.youtube.com/embed/dKpMJqiJioY?rel=0"
-                title="Anett and Márk wedding film"
-                allowfullscreen loading="lazy"></iframe>
-              <span class="pf-play-icon"></span>
+            <div class="pf-video-frame" data-optional-embed="youtube">
+              <button type="button" class="embed-video-preview" data-cookie-settings="youtube" aria-controls="cookieBanner" aria-label="Allow YouTube videos. Anett and Márk wedding film">
+                <img src="../assets/video-posters/dKpMJqiJioY.jpg" alt="" loading="lazy">
+                <span class="pf-play-icon" aria-hidden="true"></span>
+                <span class="embed-video-label">Allow YouTube videos</span>
+              </button>
+              <template>
+                <iframe src="https://www.youtube-nocookie.com/embed/dKpMJqiJioY?rel=0"
+                  title="Anett and Márk wedding film" allowfullscreen loading="lazy"></iframe>
+              </template>
             </div>
           </div>
           <h3 class="pf-name">Anett &amp; Márk</h3>
@@ -323,13 +348,19 @@
     <div class="section-title-wrap">
       <h2 class="lux-title">Available Dates</h2>
     </div>
-    <div class="calendar-wrap">
-      <iframe class="calendar-frame"
-        src="https://calendar.google.com/calendar/embed?src=e749dacc2b30b4d7f85954bf426b1d315199a40261d617643d0c029951f7e88e%40group.calendar.google.com&ctz=Europe%2FBudapest&hl=hu&mode=MONTH&wkst=2&showTitle=0&showPrint=0&showTz=0&showCalendars=0&showTabs=0"
-        title="Booked wedding dates"
-        loading="lazy"
-        frameborder="0"
-        scrolling="no"></iframe>
+    <div class="calendar-wrap" data-optional-embed="calendar">
+      <button type="button" class="calendar-frame embed-panel-preview" data-cookie-settings="calendar" aria-controls="cookieBanner">
+        <strong>Allow Google Calendar</strong>
+        <span>Google Calendar displays the booked dates.</span>
+      </button>
+      <template>
+        <iframe class="calendar-frame"
+          src="https://calendar.google.com/calendar/embed?src=e749dacc2b30b4d7f85954bf426b1d315199a40261d617643d0c029951f7e88e%40group.calendar.google.com&ctz=Europe%2FBudapest&hl=en&mode=MONTH&wkst=2&showTitle=0&showPrint=0&showTz=0&showCalendars=0&showTabs=0"
+          title="Booked wedding dates"
+          loading="lazy"
+          frameborder="0"
+          scrolling="no"></iframe>
+      </template>
     </div>
   </section>
 
@@ -340,7 +371,13 @@
         The map shows the area I can usually reach within roughly a two-hour drive;
         these are the locations where I most often film weddings.
       </p>
-      <div id="wedding-map"></div>
+      <div id="wedding-map">
+        <button id="wedding-map-preview" type="button" class="embed-panel-preview" data-cookie-settings="map" aria-controls="cookieBanner">
+          <strong>Allow the map</strong>
+          <span>The interactive map loads data from OpenStreetMap.</span>
+        </button>
+        <div id="wedding-map-surface" tabindex="-1" hidden></div>
+      </div>
     </div>
   </section>
 
@@ -386,6 +423,7 @@
 
             <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
           </form>
+          <p class="form-privacy">See the <a href="privacy.html#enquiries">privacy and cookie notice</a> for details on how we handle your enquiry.</p>
 
         </div>
       </div>
@@ -682,65 +720,29 @@
       <p class="footer-brand">ERONNVIDEO</p>
       <p class="footer-copy">© 2022 ERONNVIDEO — Aron Padanyi cinematic wedding filmmaker. All rights reserved.</p>
       <p class="footer-meta">Clean, cinematic wedding films with natural moments.</p>
-      <button id="cookiePreferences" class="cookie-btn cookie-btn-decline" type="button" aria-controls="cookieBanner">Cookie settings</button>
+      <p class="footer-privacy"><a href="privacy.html">Privacy and cookie notice</a></p>
+      <button id="cookiePreferences" class="cookie-btn cookie-btn-decline" type="button" data-cookie-settings="" aria-controls="cookieBanner">Cookie settings</button>
     </div>
   </footer>
 
   <!-- ===== COOKIE BANNER ===== -->
-  <div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Cookie consent">
-    <p class="cookie-banner-text">
-      <label><input id="cookieFacebook" type="checkbox" autocomplete="off"> Show Facebook reviews. Facebook may use cookies.</label>
-    </p>
-    <p class="cookie-banner-text">
-      <label><input id="cookieAds" type="checkbox" autocomplete="off"> Google Ads measurement. Google may use cookies and advertising identifiers to measure whether a quote request came from an ad.</label>
-    </p>
+  <div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Cookie settings">
+    <p class="cookie-banner-text">Choose which external services to allow. They may use cookies and receive data about your visit. You can change your choices in the footer. <a href="privacy.html">Privacy and cookie notice</a>.</p>
+    <div class="cookie-options">
+      <label class="cookie-option"><input id="cookieFacebook" type="checkbox" autocomplete="off" data-cookie-category="facebook"> <span>Show Facebook reviews (Meta)</span></label>
+      <label class="cookie-option"><input id="cookieYouTube" type="checkbox" autocomplete="off" data-cookie-category="youtube"> <span>Play wedding films (YouTube)</span></label>
+      <label class="cookie-option"><input id="cookieCalendar" type="checkbox" autocomplete="off" data-cookie-category="calendar"> <span>Show booked dates (Google Calendar)</span></label>
+      <label class="cookie-option"><input id="cookieMap" type="checkbox" autocomplete="off" data-cookie-category="map"> <span>Show the interactive map (OpenStreetMap)</span></label>
+      <label class="cookie-option"><input id="cookieAds" type="checkbox" autocomplete="off" data-cookie-category="ads"> <span>Measure whether an enquiry came from an ad (Google Ads)</span></label>
+    </div>
     <div class="cookie-banner-buttons">
       <button id="cookieDecline" class="cookie-btn cookie-btn-decline" type="button">Reject all</button>
       <button id="cookieAccept" class="cookie-btn cookie-btn-accept" type="button">Save settings</button>
     </div>
   </div>
 
-  <!-- ===== Leaflet JS + site scripts ===== -->
-  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-  <script src="../assets/map-data.js"></script>
-  <script>
-    /* Leaflet terkep init */
-    (function() {
-      if (typeof L === 'undefined' || typeof isochroneData === 'undefined') return;
-      var mapEl = document.getElementById('wedding-map');
-      if (!mapEl) return;
-      if (mapEl._leaflet_id) return;
-
-      var map = L.map('wedding-map', { scrollWheelZoom: false });
-
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 12,
-        minZoom: 6,
-        attribution: ''
-      }).addTo(map);
-
-      /* Halvany kek aura */
-      L.geoJSON(isochroneData, {
-        style: {
-          color: 'rgba(168, 195, 232, 0.40)',
-          weight: 12,
-          fillOpacity: 0
-        }
-      }).addTo(map);
-
-      /* Arany kontur + halvany arany kitoltes */
-      var mainLayer = L.geoJSON(isochroneData, {
-        style: {
-          color: 'rgba(201, 167, 105, 0.85)',
-          weight: 1.4,
-          fillColor: 'rgba(251, 237, 213, 0.60)',
-          fillOpacity: 0.55
-        }
-      }).addTo(map);
-
-      map.fitBounds(mainLayer.getBounds());
-    })();
-  </script>
-  <script src="../script.js"></script>
+  <script src="../assets/leaflet/leaflet.js" defer></script>
+  <script src="../assets/map-data.js" defer></script>
+  <script src="../script.js" defer></script>
 </body>
 </html>

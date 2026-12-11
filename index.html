@@ -30,13 +30,8 @@
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/images/logo.png">
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Tenor+Sans&display=swap" rel="stylesheet">
-
-  <!-- Leaflet CSS -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/leaflet/leaflet.css">
 
   <!-- Saját styles -->
   <link rel="stylesheet" href="styles.css">
@@ -151,11 +146,16 @@
 
         <article class="pf-card">
           <div class="pf-video-wrap">
-            <div class="pf-video-frame">
-              <iframe src="https://www.youtube.com/embed/MjeHnNh0HDc?rel=0"
-                title="Gabriella és Bence esküvői videó"
-                allowfullscreen loading="lazy"></iframe>
-              <span class="pf-play-icon"></span>
+            <div class="pf-video-frame" data-optional-embed="youtube">
+              <button type="button" class="embed-video-preview" data-cookie-settings="youtube" aria-controls="cookieBanner" aria-label="YouTube-videók engedélyezése. Gabriella és Bence esküvői videó">
+                <img src="assets/video-posters/MjeHnNh0HDc.jpg" alt="" loading="lazy">
+                <span class="pf-play-icon" aria-hidden="true"></span>
+                <span class="embed-video-label">YouTube-videók engedélyezése</span>
+              </button>
+              <template>
+                <iframe src="https://www.youtube-nocookie.com/embed/MjeHnNh0HDc?rel=0"
+                  title="Gabriella és Bence esküvői videó" allowfullscreen loading="lazy"></iframe>
+              </template>
             </div>
           </div>
           <h3 class="pf-name">Gabriella &amp; Bence</h3>
@@ -163,11 +163,16 @@
 
         <article class="pf-card">
           <div class="pf-video-wrap">
-            <div class="pf-video-frame">
-              <iframe src="https://www.youtube.com/embed/eKNTt42kiek?rel=0"
-                title="Barbi és Peti esküvői videó"
-                allowfullscreen loading="lazy"></iframe>
-              <span class="pf-play-icon"></span>
+            <div class="pf-video-frame" data-optional-embed="youtube">
+              <button type="button" class="embed-video-preview" data-cookie-settings="youtube" aria-controls="cookieBanner" aria-label="YouTube-videók engedélyezése. Barbi és Peti esküvői videó">
+                <img src="assets/video-posters/eKNTt42kiek.jpg" alt="" loading="lazy">
+                <span class="pf-play-icon" aria-hidden="true"></span>
+                <span class="embed-video-label">YouTube-videók engedélyezése</span>
+              </button>
+              <template>
+                <iframe src="https://www.youtube-nocookie.com/embed/eKNTt42kiek?rel=0"
+                  title="Barbi és Peti esküvői videó" allowfullscreen loading="lazy"></iframe>
+              </template>
             </div>
           </div>
           <h3 class="pf-name">Barbi &amp; Peti</h3>
@@ -175,11 +180,16 @@
 
         <article class="pf-card">
           <div class="pf-video-wrap">
-            <div class="pf-video-frame">
-              <iframe src="https://www.youtube.com/embed/gUJsA5LvF0Q?rel=0"
-                title="Noémi és Sándor esküvői videó"
-                allowfullscreen loading="lazy"></iframe>
-              <span class="pf-play-icon"></span>
+            <div class="pf-video-frame" data-optional-embed="youtube">
+              <button type="button" class="embed-video-preview" data-cookie-settings="youtube" aria-controls="cookieBanner" aria-label="YouTube-videók engedélyezése. Noémi és Sándor esküvői videó">
+                <img src="assets/video-posters/gUJsA5LvF0Q.jpg" alt="" loading="lazy">
+                <span class="pf-play-icon" aria-hidden="true"></span>
+                <span class="embed-video-label">YouTube-videók engedélyezése</span>
+              </button>
+              <template>
+                <iframe src="https://www.youtube-nocookie.com/embed/gUJsA5LvF0Q?rel=0"
+                  title="Noémi és Sándor esküvői videó" allowfullscreen loading="lazy"></iframe>
+              </template>
             </div>
           </div>
           <h3 class="pf-name">Noémi &amp; Sándor</h3>
@@ -187,11 +197,16 @@
 
         <article class="pf-card">
           <div class="pf-video-wrap">
-            <div class="pf-video-frame">
-              <iframe src="https://www.youtube.com/embed/csWpaIX1Ex0?rel=0"
-                title="Zsuzsi és Gyula esküvői videó"
-                allowfullscreen loading="lazy"></iframe>
-              <span class="pf-play-icon"></span>
+            <div class="pf-video-frame" data-optional-embed="youtube">
+              <button type="button" class="embed-video-preview" data-cookie-settings="youtube" aria-controls="cookieBanner" aria-label="YouTube-videók engedélyezése. Zsuzsi és Gyula esküvői videó">
+                <img src="assets/video-posters/csWpaIX1Ex0.jpg" alt="" loading="lazy">
+                <span class="pf-play-icon" aria-hidden="true"></span>
+                <span class="embed-video-label">YouTube-videók engedélyezése</span>
+              </button>
+              <template>
+                <iframe src="https://www.youtube-nocookie.com/embed/csWpaIX1Ex0?rel=0"
+                  title="Zsuzsi és Gyula esküvői videó" allowfullscreen loading="lazy"></iframe>
+              </template>
             </div>
           </div>
           <h3 class="pf-name">Zsuzsi &amp; Gyula</h3>
@@ -199,11 +214,16 @@
 
         <article class="pf-card">
           <div class="pf-video-wrap">
-            <div class="pf-video-frame">
-              <iframe src="https://www.youtube.com/embed/FRpxVQsVf-4?rel=0"
-                title="Fanni és Geri esküvői videó"
-                allowfullscreen loading="lazy"></iframe>
-              <span class="pf-play-icon"></span>
+            <div class="pf-video-frame" data-optional-embed="youtube">
+              <button type="button" class="embed-video-preview" data-cookie-settings="youtube" aria-controls="cookieBanner" aria-label="YouTube-videók engedélyezése. Fanni és Geri esküvői videó">
+                <img src="assets/video-posters/FRpxVQsVf-4.jpg" alt="" loading="lazy">
+                <span class="pf-play-icon" aria-hidden="true"></span>
+                <span class="embed-video-label">YouTube-videók engedélyezése</span>
+              </button>
+              <template>
+                <iframe src="https://www.youtube-nocookie.com/embed/FRpxVQsVf-4?rel=0"
+                  title="Fanni és Geri esküvői videó" allowfullscreen loading="lazy"></iframe>
+              </template>
             </div>
           </div>
           <h3 class="pf-name">Fanni &amp; Geri</h3>
@@ -211,11 +231,16 @@
 
         <article class="pf-card">
           <div class="pf-video-wrap">
-            <div class="pf-video-frame">
-              <iframe src="https://www.youtube.com/embed/dKpMJqiJioY?rel=0"
-                title="Anett és Márk esküvői videó"
-                allowfullscreen loading="lazy"></iframe>
-              <span class="pf-play-icon"></span>
+            <div class="pf-video-frame" data-optional-embed="youtube">
+              <button type="button" class="embed-video-preview" data-cookie-settings="youtube" aria-controls="cookieBanner" aria-label="YouTube-videók engedélyezése. Anett és Márk esküvői videó">
+                <img src="assets/video-posters/dKpMJqiJioY.jpg" alt="" loading="lazy">
+                <span class="pf-play-icon" aria-hidden="true"></span>
+                <span class="embed-video-label">YouTube-videók engedélyezése</span>
+              </button>
+              <template>
+                <iframe src="https://www.youtube-nocookie.com/embed/dKpMJqiJioY?rel=0"
+                  title="Anett és Márk esküvői videó" allowfullscreen loading="lazy"></iframe>
+              </template>
             </div>
           </div>
           <h3 class="pf-name">Anett &amp; Márk</h3>
@@ -323,13 +348,19 @@
     <div class="section-title-wrap">
       <h2 class="lux-title">Elérhető Dátumok</h2>
     </div>
-    <div class="calendar-wrap">
-      <iframe class="calendar-frame"
-        src="https://calendar.google.com/calendar/embed?src=e749dacc2b30b4d7f85954bf426b1d315199a40261d617643d0c029951f7e88e%40group.calendar.google.com&ctz=Europe%2FBudapest&hl=hu&mode=MONTH&wkst=2&showTitle=0&showPrint=0&showTz=0&showCalendars=0&showTabs=0"
-        title="Foglalt esküvői dátumok"
-        loading="lazy"
-        frameborder="0"
-        scrolling="no"></iframe>
+    <div class="calendar-wrap" data-optional-embed="calendar">
+      <button type="button" class="calendar-frame embed-panel-preview" data-cookie-settings="calendar" aria-controls="cookieBanner">
+        <strong>Google Naptár engedélyezése</strong>
+        <span>A foglalt dátumokat a Google Naptár mutatja.</span>
+      </button>
+      <template>
+        <iframe class="calendar-frame"
+          src="https://calendar.google.com/calendar/embed?src=e749dacc2b30b4d7f85954bf426b1d315199a40261d617643d0c029951f7e88e%40group.calendar.google.com&ctz=Europe%2FBudapest&hl=hu&mode=MONTH&wkst=2&showTitle=0&showPrint=0&showTz=0&showCalendars=0&showTabs=0"
+          title="Foglalt esküvői dátumok"
+          loading="lazy"
+          frameborder="0"
+          scrolling="no"></iframe>
+      </template>
     </div>
   </section>
 
@@ -340,7 +371,13 @@
         A térkép a nagyjából általam 2 órás autóúttal elérhető területet mutatja;
         általában ezeken a helyszíneken vállalok videózást.
       </p>
-      <div id="wedding-map"></div>
+      <div id="wedding-map">
+        <button id="wedding-map-preview" type="button" class="embed-panel-preview" data-cookie-settings="map" aria-controls="cookieBanner">
+          <strong>Térkép engedélyezése</strong>
+          <span>Az interaktív térkép az OpenStreetMapről tölt be adatokat.</span>
+        </button>
+        <div id="wedding-map-surface" tabindex="-1" hidden></div>
+      </div>
     </div>
   </section>
 
@@ -386,6 +423,7 @@
 
             <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
           </form>
+          <p class="form-privacy"><a href="adatkezeles.html#ajanlatkeres-adatkezeles">Hogyan kezeljük az ajánlatkérés adatait?</a></p>
 
         </div>
       </div>
@@ -682,65 +720,29 @@
       <p class="footer-brand">ERONNVIDEO</p>
       <p class="footer-copy">© 2022 ERONNVIDEO — Padányi Áron esküvői videós. Minden jog fenntartva.</p>
       <p class="footer-meta">Letisztult, cinematic esküvői filmek természetes pillanatokkal.</p>
-      <button id="cookiePreferences" class="cookie-btn cookie-btn-decline" type="button" aria-controls="cookieBanner">Sütibeállítások</button>
+      <p class="footer-privacy"><a href="adatkezeles.html">Adatkezelési és sütitájékoztató</a></p>
+      <button id="cookiePreferences" class="cookie-btn cookie-btn-decline" type="button" data-cookie-settings="" aria-controls="cookieBanner">Sütibeállítások</button>
     </div>
   </footer>
 
   <!-- ===== COOKIE BANNER ===== -->
-  <div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Cookie hozzájárulás">
-    <p class="cookie-banner-text">
-      <label><input id="cookieFacebook" type="checkbox" autocomplete="off"> Facebook-vélemények megjelenítése. A Facebook sütiket használhat.</label>
-    </p>
-    <p class="cookie-banner-text">
-      <label><input id="cookieAds" type="checkbox" autocomplete="off"> Google Ads mérés. A Google sütiket és hirdetési azonosítókat használhat annak mérésére, hogy egy hirdetésből érkezett-e az ajánlatkérés.</label>
-    </p>
+  <div id="cookieBanner" class="cookie-banner" role="dialog" aria-label="Sütibeállítások">
+    <p class="cookie-banner-text">Válaszd ki, mely külső szolgáltatásokat engedélyezed. Ezek sütiket használhatnak, és adatot kaphatnak a látogatásodról. A választásodat a láblécben módosíthatod. <a href="adatkezeles.html">Adatkezelési és sütitájékoztató</a>.</p>
+    <div class="cookie-options">
+      <label class="cookie-option"><input id="cookieFacebook" type="checkbox" autocomplete="off" data-cookie-category="facebook"> <span>Facebook-vélemények megjelenítése (Meta)</span></label>
+      <label class="cookie-option"><input id="cookieYouTube" type="checkbox" autocomplete="off" data-cookie-category="youtube"> <span>Esküvői filmek lejátszása (YouTube)</span></label>
+      <label class="cookie-option"><input id="cookieCalendar" type="checkbox" autocomplete="off" data-cookie-category="calendar"> <span>Foglalt időpontok megjelenítése (Google Naptár)</span></label>
+      <label class="cookie-option"><input id="cookieMap" type="checkbox" autocomplete="off" data-cookie-category="map"> <span>Interaktív térkép megjelenítése (OpenStreetMap)</span></label>
+      <label class="cookie-option"><input id="cookieAds" type="checkbox" autocomplete="off" data-cookie-category="ads"> <span>Annak mérése, hogy az ajánlatkérés hirdetésből érkezett-e (Google Ads)</span></label>
+    </div>
     <div class="cookie-banner-buttons">
       <button id="cookieDecline" class="cookie-btn cookie-btn-decline" type="button">Mindet elutasítom</button>
       <button id="cookieAccept" class="cookie-btn cookie-btn-accept" type="button">Beállítások mentése</button>
     </div>
   </div>
 
-  <!-- ===== Leaflet JS + saját scriptek ===== -->
-  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
-  <script src="assets/map-data.js"></script>
-  <script>
-    /* Leaflet terkep init */
-    (function() {
-      if (typeof L === 'undefined' || typeof isochroneData === 'undefined') return;
-      var mapEl = document.getElementById('wedding-map');
-      if (!mapEl) return;
-      if (mapEl._leaflet_id) return;
-
-      var map = L.map('wedding-map', { scrollWheelZoom: false });
-
-      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 12,
-        minZoom: 6,
-        attribution: ''
-      }).addTo(map);
-
-      /* Halvany kek aura */
-      L.geoJSON(isochroneData, {
-        style: {
-          color: 'rgba(168, 195, 232, 0.40)',
-          weight: 12,
-          fillOpacity: 0
-        }
-      }).addTo(map);
-
-      /* Arany kontur + halvany arany kitoltes */
-      var mainLayer = L.geoJSON(isochroneData, {
-        style: {
-          color: 'rgba(201, 167, 105, 0.85)',
-          weight: 1.4,
-          fillColor: 'rgba(251, 237, 213, 0.60)',
-          fillOpacity: 0.55
-        }
-      }).addTo(map);
-
-      map.fitBounds(mainLayer.getBounds());
-    })();
-  </script>
-  <script src="script.js"></script>
+  <script src="assets/leaflet/leaflet.js" defer></script>
+  <script src="assets/map-data.js" defer></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
