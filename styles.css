@@ -918,137 +918,68 @@ a {
 
 /* ===== NAPTAR ===== */
 .calendar-section {
-  padding: clamp(40px, 5vw, 70px) 16px clamp(20px, 3vw, 40px);
-  background: #ffffff;
+  padding-bottom: 28px;
+  background: linear-gradient(110deg, #dde9df66, #ffffff44);
+  line-height: 1.7;
+}
+
+.calendar-heading {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 68px 24px 28px;
   text-align: center;
 }
 
-.site-link-panel {
-  max-width: 680px;
-  margin: clamp(16px, 3vw, 30px) auto 0;
-  padding: clamp(24px, 5vw, 42px) clamp(16px, 4vw, 32px);
-  border: 1px solid #e7e0d5;
-  border-radius: 20px;
-  background: #fbfaf7;
-  box-shadow: 0 12px 30px rgba(18, 19, 22, 0.06);
-  color: var(--body-text);
-  font: 1rem/1.65 'Tenor Sans', sans-serif;
-}
-
-.site-link-panel p {
+.calendar-heading h2 {
   margin: 0 0 18px;
+  color: #24342e;
+  font: 400 clamp(40px, 4.2vw, 60px)/1.15 'Cormorant Garamond', Georgia, serif;
 }
 
-.site-link-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 12px 20px;
+.calendar-intro {
+  max-width: 620px;
+  margin: 0 auto 24px;
+  padding: 0 20px;
+  color: #52625b;
+  text-align: center;
+  font-size: 16px;
 }
 
-.site-link-panel a:not(.site-link-button) {
-  color: var(--ink);
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+.calendar-wrap {
+  max-width: 1000px;
+  margin: auto;
+  padding: 0 24px;
 }
 
-.site-link-button {
-  display: inline-flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 44px;
-  padding: 8px 18px;
-  border: 0;
-  border-radius: 999px;
-  background: var(--ink);
-  color: #fff;
-  font: inherit;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.site-link-button:hover {
-  background: #32343a;
-}
-
-.availability-calendar {
-  max-width: 760px;
-  margin: clamp(16px, 3vw, 30px) auto 0;
-  padding: clamp(14px, 4vw, 32px);
-  border: 1px solid #e7e0d5;
-  border-radius: 20px;
-  background: #fbfaf7;
-  color: var(--ink);
-  font: 1rem/1.5 'Tenor Sans', sans-serif;
-}
-
-.availability-navigation {
-  display: grid;
-  grid-template-columns: 44px 1fr 44px;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.availability-navigation h3 {
-  margin: 0;
-  font-size: clamp(1.05rem, 3vw, 1.4rem);
-}
-
-.availability-navigation button {
-  min-width: 44px;
-  min-height: 44px;
-  border: 1px solid #dad1c3;
-  border-radius: 50%;
+.calendar-frame {
+  width: 100%;
+  height: 560px;
+  border: 8px solid #ffffffa6;
+  border-radius: 24px;
   background: #fff;
-  color: var(--ink);
-  font: 1.5rem/1 'Tenor Sans', sans-serif;
-  cursor: pointer;
+  box-shadow: 0 24px 64px -28px rgba(30, 62, 48, 0.26),
+    inset 0 1px 0 #fff, inset 0 -1px 0 rgba(255, 255, 255, 0.5);
+  overflow: hidden;
 }
 
-.availability-days {
-  display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: clamp(3px, 1vw, 8px);
-}
+@media (max-width: 760px) {
+  .calendar-section {
+    padding-bottom: 20px;
+  }
 
-.availability-weekday {
-  padding: 6px 0;
-  color: #555962;
-  font-size: 0.875rem;
-}
+  .calendar-heading {
+    padding: 40px 16px 22px;
+  }
 
-.availability-days time {
-  display: grid;
-  min-height: clamp(36px, 7vw, 52px);
-  place-items: center;
-  border-radius: 9px;
-  background: #fff;
-}
+  .calendar-intro {
+    margin-bottom: 12px;
+  }
 
-.availability-days .availability-marked {
-  background: #e8dfcb;
-  font-weight: 700;
-}
-
-.availability-legend,
-.availability-note {
-  font-size: 0.875rem;
-}
-
-.availability-legend span {
-  display: inline-block;
-  width: 0.8em;
-  height: 0.8em;
-  border-radius: 2px;
-  background: #e8dfcb;
-}
-
-.availability-calendar a {
-  color: inherit;
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+  .calendar-frame {
+    height: 400px;
+    border-width: 5px;
+    border-radius: 18px;
+  }
 }
 
 /* ===== TERKEP (coverage) ===== */
@@ -1356,23 +1287,113 @@ a {
 
 /* ===== VELEMENYEK ===== */
 .reviews-section {
-  padding: clamp(40px, 5vw, 80px) 16px;
-  background: #ffffff;
+  padding: clamp(40px, 5vw, 70px) 24px clamp(40px, 5vw, 64px);
   text-align: center;
 }
 
-.review-links {
-  margin-top: 16px;
+.reviews-intro {
+  margin: 0 auto 28px;
+  color: var(--body-text);
+  line-height: 1.65;
 }
 
-.review-links ul {
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.review-quote-card {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px 16px;
-  list-style: none;
-  margin: 16px 0 0;
-  padding: 0;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 26px 28px 20px;
+  border: 1px solid #dfe6ef;
+  border-radius: 24px;
+  background: linear-gradient(145deg, #fff, #f3f6fa);
+  box-shadow: var(--shadow);
+}
+
+.review-quote-mark {
+  display: block;
+  height: 36px;
+  color: #637a93;
+  font: 64px/1 'Cormorant Garamond', Georgia, serif;
+  user-select: none;
+}
+
+.review-quote-card blockquote {
+  flex: 1;
+  margin: 12px 0 22px;
+}
+
+.review-quote-card blockquote p {
+  margin: 0;
+  color: var(--ink);
+  font: 25px/1.35 'Cormorant Garamond', Georgia, serif;
+  overflow-wrap: break-word;
+}
+
+.review-quote-card figcaption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding-top: 15px;
+  border-top: 1px solid #dfe6ef;
+}
+
+.review-author {
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.review-source {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #41576d;
+  font-size: 14px;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.review-source:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 1100px) {
+  .reviews-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .reviews-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .review-quote-card {
+    padding: 22px 24px 16px;
+    border-radius: 22px;
+  }
+
+  .review-quote-mark {
+    height: 28px;
+    font-size: 54px;
+  }
+
+  .review-quote-card blockquote p {
+    font-size: 24px;
+  }
 }
 
 /* ===== COOKIE BANNER ===== */
@@ -1701,7 +1722,6 @@ a {
     text-align: center;
   }
 
-  .calendar-section,
   .coverage-section,
   .contact-icons-section,
   .reviews-section {
@@ -2428,7 +2448,6 @@ body {
     padding-top: 24px;
   }
 
-  .calendar-section .lux-title,
   .reviews-section .lux-title,
   .faq-section .lux-title {
     margin-bottom: 12px;

@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="assets/leaflet/leaflet.css">
 
   <!-- Saját styles -->
-  <link rel="stylesheet" href="styles.css?v=20261211-4">
+  <link rel="stylesheet" href="styles.css?v=20261211-5">
 
   <!-- Schema.org JSON-LD: LocalBusiness + Reviews -->
   <script type="application/ld+json">
@@ -320,23 +320,17 @@
   </section>
 
   <!-- ===== NAPTAR ===== -->
-  <section id="elerhetoseg" class="calendar-section">
-    <div class="section-title-wrap">
-      <h2 class="lux-title">Elérhető Dátumok</h2>
+  <section id="elerhetoseg" class="calendar-section" aria-labelledby="calendar-title">
+    <div class="calendar-heading">
+      <h2 id="calendar-title">Mikor lesz az esküvőtök?</h2>
     </div>
-    <div class="availability-calendar" data-availability>
-      <div class="availability-navigation">
-        <button type="button" data-month-back aria-label="Előző hónap">‹</button>
-        <h3 data-calendar-month aria-live="polite"></h3>
-        <button type="button" data-month-forward aria-label="Következő hónap">›</button>
-      </div>
-      <div class="availability-days" data-calendar-days></div>
-      <p class="availability-legend"><span aria-hidden="true"></span> Jelölt dátum</p>
-      <p class="availability-note">Foglaltsági állapot <time data-calendar-date></time>. A pontos elérhetőséget egyeztetjük.</p>
-      <div class="site-link-actions">
-        <a href="#ajanlatkeres">Rákérdezek a dátumra</a>
-        <a href="https://calendar.google.com/calendar/embed?src=e749dacc2b30b4d7f85954bf426b1d315199a40261d617643d0c029951f7e88e%40group.calendar.google.com&amp;ctz=Europe%2FBudapest&amp;hl=hu&amp;mode=MONTH&amp;wkst=2&amp;showTitle=0&amp;showPrint=0&amp;showTz=0&amp;showCalendars=0&amp;showTabs=0" target="_blank" rel="noopener noreferrer">Megnyitás a Google Naptárban</a>
-      </div>
+    <p class="calendar-intro">Nézzétek meg, szabad-e még a dátumotok, és kérjetek ajánlatot. A naptárban a foglalt napokat jelöltem.</p>
+    <div class="calendar-wrap">
+      <iframe class="calendar-frame"
+        src="https://calendar.google.com/calendar/embed?src=e749dacc2b30b4d7f85954bf426b1d315199a40261d617643d0c029951f7e88e%40group.calendar.google.com&amp;ctz=Europe%2FBudapest&amp;hl=hu&amp;mode=MONTH&amp;wkst=2&amp;showTitle=0&amp;showPrint=0&amp;showTz=0&amp;showCalendars=0&amp;showTabs=0"
+        title="Foglalt esküvői dátumok"
+        loading="lazy"
+        referrerpolicy="no-referrer"></iframe>
     </div>
   </section>
 
@@ -457,33 +451,196 @@
   </section>
 
   <!-- ===== VELEMENYEK ===== -->
-  <section id="velemenyek" class="reviews-section">
+  <section id="velemenyek" class="reviews-section" aria-labelledby="reviews-title">
     <div class="section-title-wrap">
-      <h2 class="lux-title">Vélemények</h2>
+      <h2 class="lux-title" id="reviews-title">Vélemények</h2>
+      <p class="reviews-intro">Részletek a párok Facebook-véleményeiből.</p>
     </div>
-
-    <div class="site-link-panel">
-      <p>Olvassatok bele, mit írtak a korábbi párok a Facebookon.</p>
-      <div class="review-links">
-        <ul>
-          <li><a href="https://www.facebook.com/hitmanlevi/posts/pfbid02sseU14qwS2oo4H84SKLWXkzzqShibVxdDBogJtuMu2B8A8drAqP8qSRseyz29hH2l" target="_blank" rel="noopener noreferrer">1. vélemény</a></li>
-          <li><a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02kbfAqxYnDFiqptAXHX5jteMGy1nr67emyq4HvJvShEivBoBHiwgKfdcF8dp9iMALl&amp;id=100017724848145" target="_blank" rel="noopener noreferrer">2. vélemény</a></li>
-          <li><a href="https://www.facebook.com/martina.almady/posts/pfbid0icohpsMtGS6zxre1t2H3Px8ZSA8pQxDet63bqTBNJ38gfyY5AhK9ZR6jUL6ckF9l" target="_blank" rel="noopener noreferrer">3. vélemény</a></li>
-          <li><a href="https://www.facebook.com/zsuzsii.b/posts/pfbid0xRpvUYSvb9X5GGkDHV54hWnUmKn6wRfUcjMBACBBfZPLCrz1mGDk6Xypmrk6gboFl" target="_blank" rel="noopener noreferrer">4. vélemény</a></li>
-          <li><a href="https://www.facebook.com/regina.kosa.7/posts/pfbid032Xo48w7g5P5HVfUxhVLJidpZrGYy6XXqsiiRBNF8ParYi4PbopCK2zmLrenGWHBYl" target="_blank" rel="noopener noreferrer">5. vélemény</a></li>
-          <li><a href="https://www.facebook.com/anna.e.geng/posts/pfbid026AF7hw2eKLqDLdwfixQuc9UhiCJuU4anjRk4RyHCTqVJyjVhLG8jKMXcgt8d1YdWl" target="_blank" rel="noopener noreferrer">6. vélemény</a></li>
-          <li><a href="https://www.facebook.com/andras.papp.355/posts/pfbid02USrX9US2fDSsNKXb2ZtFXE7UModdKDxM52q6gQQMk5TJaaoRRAPfFU8kDhho57Yvl" target="_blank" rel="noopener noreferrer">7. vélemény</a></li>
-          <li><a href="https://www.facebook.com/barbaracsaradi/posts/pfbid0GRmVcJVr9ZZao5YPeaXdWfDR3ZsMoiS9cHuNNh6WtkpwRHt9TQpRvuc6Joqr7Wqul" target="_blank" rel="noopener noreferrer">8. vélemény</a></li>
-          <li><a href="https://www.facebook.com/stella.radi.5/posts/pfbid02UCSQcion7TBNkUkqz3uEma9F6i4oeL4pUc23ezSvGK5auiSnKfiDSGGpcLyA7ZwSl" target="_blank" rel="noopener noreferrer">9. vélemény</a></li>
-          <li><a href="https://www.facebook.com/gog.alexandra.10/posts/pfbid0SfLGRGdrnbAcG3oCsNWYT4rWLqtP92kGVTeNNGLPoFse1XMHiUQEzvavYadfjKn3l" target="_blank" rel="noopener noreferrer">10. vélemény</a></li>
-          <li><a href="https://www.facebook.com/kincso.derjanecz/posts/pfbid0fehtCS8UiPvbMGZbuG5roZ26JKHZ8t1iTCEt7oPfX3EdvKsSx46GJAFvMJKqGq4Kl" target="_blank" rel="noopener noreferrer">11. vélemény</a></li>
-          <li><a href="https://www.facebook.com/reka.kaloczi/posts/pfbid0ox3VFJx5PHdbRbFjxmmd45WVHFfaCAfnv4gtL3g2YruyT2dTHpTrxfvsLJ3DWKq9l" target="_blank" rel="noopener noreferrer">12. vélemény</a></li>
-          <li><a href="https://www.facebook.com/dori.varkonyi.7/posts/pfbid02ARV53gYVhy833cZzR6arYxAQbm7pfXb8LVuB1afsYbKnGLXUhqhzuf2womZcmrwwl" target="_blank" rel="noopener noreferrer">13. vélemény</a></li>
-          <li><a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02aEtDaTprViuMudgiyd3Xj75NK3eVTcRaFaEE2jGTpNcD5u3WZ4KCXSEFn14CV4Ffl&amp;id=100011555261449" target="_blank" rel="noopener noreferrer">14. vélemény</a></li>
-          <li><a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02LtCxsz9WP8u3pKxcgLFBWofKrYDRxyBD7nid6Y3LHam2hu5xnD4oNtgvoUagoJqYl&amp;id=100004849247998" target="_blank" rel="noopener noreferrer">15. vélemény</a></li>
-          <li><a href="https://www.facebook.com/xenia.zombori/posts/pfbid02hyG33brfpr3PjvFCpHX756cyLhdA5kQxspBv3RMn3mLgdWzkGe5N3JmqX4KSBp3Nl" target="_blank" rel="noopener noreferrer">16. vélemény</a></li>
-        </ul>
-      </div>
+    <div class="reviews-grid">
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„Szívből ajánljuk Áront, aki végig profin dolgozott, gyönyörű lett a rövid és hosszú videó is.”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Alexandra Szilágyi-Góg</span>
+          <a class="review-source" href="https://www.facebook.com/gog.alexandra.10/posts/pfbid02WKqeEd929DPSnJLa5Ww2D1ddu4HPzCTJAJzX2qA7MSuRU4J5XBxSLKwMcKpJKZVnl" target="_blank" rel="noopener noreferrer" aria-label="Alexandra Szilágyi-Góg teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„Fantasztikus videót készített nekünk, amit mindig öröm vissza nézni!”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Luca Furák</span>
+          <a class="review-source" href="https://www.facebook.com/luca.zsiros/posts/pfbid036rKHLjxaj9oFZ8MNZt2HafSzTuLJZ5pGD1uZS7EvKw2ijPqpc5MqY2P5KTMzJXbRl" target="_blank" rel="noopener noreferrer" aria-label="Luca Furák teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„Szívből ajánlom Áront. Igazán könnyen ment a közös munka szuper videókat készített!”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Kovács-Csanaki Veronika</span>
+          <a class="review-source" href="https://www.facebook.com/veronika.csanaki/posts/pfbid0hxKduXHHBg5tAfaC28XCxDt1T8gemAYu6NYjVuayLx7yNxerdrE1oqwbdSkZgXGyl" target="_blank" rel="noopener noreferrer" aria-label="Kovács-Csanaki Veronika teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„Profi munkát végzett, csodálatos videókat kaptunk, nagyon korrekt áron!”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Meszlényi Leila</span>
+          <a class="review-source" href="https://www.facebook.com/Leila.0111111111111111111111/posts/pfbid0XDc79unMcx33HqZXq6ciFLizufZzU5sj97ZSPKT7YCGnvQLaLksDsUWjrNbvHXwBl" target="_blank" rel="noopener noreferrer" aria-label="Meszlényi Leila teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„Áron csinálta az esküvői videóinkat. Csoda munkát adott át, legjobb döntés volt vele dolgozni”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Johanna Blahúz</span>
+          <a class="review-source" href="https://www.facebook.com/johanna.blahuz/posts/pfbid02Snk1tn7Aprwp3rrJGhbbSLjp6swZyhpSCs56j23iQY9fQPwmV4YL36MSoabBvWbml" target="_blank" rel="noopener noreferrer" aria-label="Johanna Blahúz teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„A rövid videó nagyon jól visszaadta a nap hangulatát, és külön öröm volt hogy még korábban is elkészült.”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Tóth-Üveges Gréta</span>
+          <a class="review-source" href="https://www.facebook.com/greta.uveges.1/posts/pfbid0255srJdH3WSfWHWYCYVBC8mn5rqNcFyFcMWwj84LNHHFHWswzV7PPNct8Fyt2jU3wl" target="_blank" rel="noopener noreferrer" aria-label="Tóth-Üveges Gréta teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„Szívből ajánljuk Áront! Nagyon segítőkész, bármi kérdésünk volt, mindig ott volt!”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Matusné Eigner Virág</span>
+          <a class="review-source" href="https://www.facebook.com/virag.eigner/posts/pfbid0DuJuSwbnVq59yfAfiUWvWvXweWCyGi87XtpnZJgwiTVSLjESmPzUVCQtDC5TV67nl" target="_blank" rel="noopener noreferrer" aria-label="Matusné Eigner Virág teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„Bár alapvetően nem szeretünk kamera előtt állni, mellette mégis igazán szórakoztató és felszabadult volt az egész folyamat.”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Dóri Pfandler-Katona</span>
+          <a class="review-source" href="https://www.facebook.com/katona.ddori/posts/pfbid0vjCkrRQMF5nsVs1qVUxFsdmJZqB67bptGVH9joNTfW5Eno2JxAWAcJ7y4WMYgjAel" target="_blank" rel="noopener noreferrer" aria-label="Dóri Pfandler-Katona teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„Áron minden pillanatot gyönyörűen megörökített, a hosszú film és a rövid változat is tökéletes lett.”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Levente Szigetvári</span>
+          <a class="review-source" href="https://www.facebook.com/hitmanlevi/posts/pfbid02sseU14qwS2oo4H84SKLWXkzzqShibVxdDBogJtuMu2B8A8drAqP8qSRseyz29hH2l" target="_blank" rel="noopener noreferrer" aria-label="Levente Szigetvári teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„A drón felvételei is gyönyörűek lettek.”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Hornyák Dóra</span>
+          <a class="review-source" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02kbfAqxYnDFiqptAXHX5jteMGy1nr67emyq4HvJvShEivBoBHiwgKfdcF8dp9iMALl&amp;id=100017724848145" target="_blank" rel="noopener noreferrer" aria-label="Hornyák Dóra teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„A videók teljesen visszaadták az esküvőnk hangulatát és azóta is mindenki dicséri!”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Révész-Almády Martina</span>
+          <a class="review-source" href="https://www.facebook.com/martina.almady/posts/pfbid0icohpsMtGS6zxre1t2H3Px8ZSA8pQxDet63bqTBNJ38gfyY5AhK9ZR6jUL6ckF9l" target="_blank" rel="noopener noreferrer" aria-label="Révész-Almády Martina teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„Áron diszkréten kísérte végig az egész napunkat, megörökítve több kameraszögből is a fontos eseményeket és a legapróbb részleteket is.”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Zsuzsi Kecskés-Benczur</span>
+          <a class="review-source" href="https://www.facebook.com/zsuzsii.b/posts/pfbid0xRpvUYSvb9X5GGkDHV54hWnUmKn6wRfUcjMBACBBfZPLCrz1mGDk6Xypmrk6gboFl" target="_blank" rel="noopener noreferrer" aria-label="Zsuzsi Kecskés-Benczur teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„A rövidebb verziót mióta megkaptuk minden nap megnézzük. Nagyon szépen elkészített örök emlék marad az esküvőnk napjáról.”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Regina Égető-Kósa</span>
+          <a class="review-source" href="https://www.facebook.com/regina.kosa.7/posts/pfbid032Xo48w7g5P5HVfUxhVLJidpZrGYy6XXqsiiRBNF8ParYi4PbopCK2zmLrenGWHBYl" target="_blank" rel="noopener noreferrer" aria-label="Regina Égető-Kósa teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„Diszkréten, mégis minden fontos pillanatot elkapva készített egy olyan videót, amit örökké kincsként őrzünk.”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Bakos-Geng Anna</span>
+          <a class="review-source" href="https://www.facebook.com/anna.e.geng/posts/pfbid026AF7hw2eKLqDLdwfixQuc9UhiCJuU4anjRk4RyHCTqVJyjVhLG8jKMXcgt8d1YdWl" target="_blank" rel="noopener noreferrer" aria-label="Bakos-Geng Anna teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„Az esküvőnk minden fontos és meghitt pillanatát gyönyörűen örökítette meg. Profi és figyelmes.”</p></blockquote>
+        <figcaption>
+          <span class="review-author">András Papp</span>
+          <a class="review-source" href="https://www.facebook.com/andras.papp.355/posts/pfbid02USrX9US2fDSsNKXb2ZtFXE7UModdKDxM52q6gQQMk5TJaaoRRAPfFU8kDhho57Yvl" target="_blank" rel="noopener noreferrer" aria-label="András Papp teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„Az egész nap során nagyon kedves, segítőkész, alkalmazkodó volt velünk és szolgáltató társaival is. Megörökített minden fontos részletet.”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Barbara Radnics-Csárádi</span>
+          <a class="review-source" href="https://www.facebook.com/barbaracsaradi/posts/pfbid0GRmVcJVr9ZZao5YPeaXdWfDR3ZsMoiS9cHuNNh6WtkpwRHt9TQpRvuc6Joqr7Wqul" target="_blank" rel="noopener noreferrer" aria-label="Barbara Radnics-Csárádi teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„A hosszú film tökéletesen visszaadja a nap hangulatát, olyan, mintha újraélnénk minden pillanatot.”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Szigetvári Rádi Stella</span>
+          <a class="review-source" href="https://www.facebook.com/stella.radi.5/posts/pfbid02UCSQcion7TBNkUkqz3uEma9F6i4oeL4pUc23ezSvGK5auiSnKfiDSGGpcLyA7ZwSl" target="_blank" rel="noopener noreferrer" aria-label="Szigetvári Rádi Stella teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„Áron megvalósította az álmomat, tökéletes esküvői videót csinált Nekünk”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Földesi-Derjanecz Kincső</span>
+          <a class="review-source" href="https://www.facebook.com/kincso.derjanecz/posts/pfbid0fehtCS8UiPvbMGZbuG5roZ26JKHZ8t1iTCEt7oPfX3EdvKsSx46GJAFvMJKqGq4Kl" target="_blank" rel="noopener noreferrer" aria-label="Földesi-Derjanecz Kincső teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„a videó csodaszép lett, időben elkészült mindkét videó, csak ajánlani tudom!”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Réka Tercs-Kálóczi</span>
+          <a class="review-source" href="https://www.facebook.com/reka.kaloczi/posts/pfbid0ox3VFJx5PHdbRbFjxmmd45WVHFfaCAfnv4gtL3g2YruyT2dTHpTrxfvsLJ3DWKq9l" target="_blank" rel="noopener noreferrer" aria-label="Réka Tercs-Kálóczi teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„A videó tökéletes volt minőségben és tartalmában is. Megbízható nagyon kedves, aranyos embert ismertünk meg.”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Regécziné Várkonyi Dóra</span>
+          <a class="review-source" href="https://www.facebook.com/dori.varkonyi.7/posts/pfbid02ARV53gYVhy833cZzR6arYxAQbm7pfXb8LVuB1afsYbKnGLXUhqhzuf2womZcmrwwl" target="_blank" rel="noopener noreferrer" aria-label="Regécziné Várkonyi Dóra teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„Gyönyörű videók készültek a Nagy napunkról, magas minőségben. Ajánljuk mindenkinek!”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Dóra Nágel-Deák</span>
+          <a class="review-source" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02aEtDaTprViuMudgiyd3Xj75NK3eVTcRaFaEE2jGTpNcD5u3WZ4KCXSEFn14CV4Ffl&amp;id=100011555261449" target="_blank" rel="noopener noreferrer" aria-label="Dóra Nágel-Deák teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„a videó, zenével való összehangolása is mesteri lett, méghozzá rövid időn belül.”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Angéla Vizi</span>
+          <a class="review-source" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02LtCxsz9WP8u3pKxcgLFBWofKrYDRxyBD7nid6Y3LHam2hu5xnD4oNtgvoUagoJqYl&amp;id=100004849247998" target="_blank" rel="noopener noreferrer" aria-label="Angéla Vizi teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
+      <figure class="review-quote-card">
+        <span class="review-quote-mark" aria-hidden="true">“</span>
+        <blockquote><p>„A fotósunkkal is jól együtt tudott működni az esküvő napján. Köszönjük a munkádat!”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Rédeiné Zombori Xénia</span>
+          <a class="review-source" href="https://www.facebook.com/xenia.zombori/posts/pfbid02hyG33brfpr3PjvFCpHX756cyLhdA5kQxspBv3RMn3mLgdWzkGe5N3JmqX4KSBp3Nl" target="_blank" rel="noopener noreferrer" aria-label="Rédeiné Zombori Xénia teljes véleménye a Facebookon (új lap)">Teljes vélemény a Facebookon</a>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
@@ -594,7 +751,6 @@
   <script src="assets/leaflet/leaflet.js" defer></script>
   <script src="assets/map-basemap.js" defer></script>
   <script src="assets/map-data.js" defer></script>
-  <script src="assets/availability.js?v=20261211" defer></script>
-  <script src="script.js?v=20261211-4" defer></script>
+  <script src="script.js?v=20261211-5" defer></script>
 </body>
 </html>

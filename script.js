@@ -140,66 +140,6 @@
     if (!consent) showBanner();
   }
 
-  /* ---------- AVAILABILITY CALENDAR ---------- */
-  var availability = document.querySelector('[data-availability]');
-  if (availability && typeof weddingAvailability !== 'undefined') {
-    var language = document.documentElement.lang === 'en' ? 'en-GB' : 'hu-HU';
-    var marked = new Set(weddingAvailability.marked);
-    var current = new Date();
-    var month = new Date(Date.UTC(current.getFullYear(), current.getMonth(), 1));
-    var monthFormat = new Intl.DateTimeFormat(language, { month: 'long', year: 'numeric', timeZone: 'UTC' });
-    var dayFormat = new Intl.DateTimeFormat(language, { weekday: 'short', timeZone: 'UTC' });
-    var dateFormat = new Intl.DateTimeFormat(language, { dateStyle: 'long', timeZone: 'UTC' });
-    var days = availability.querySelector('[data-calendar-days]');
-    var title = availability.querySelector('[data-calendar-month]');
-    var updated = availability.querySelector('[data-calendar-date]');
-    updated.dateTime = weddingAvailability.updated;
-    updated.textContent = dateFormat.format(new Date(weddingAvailability.updated));
-
-    function renderMonth() {
-      var cells = document.createDocumentFragment();
-      title.textContent = monthFormat.format(month);
-      for (var weekday = 1; weekday <= 7; weekday += 1) {
-        var name = document.createElement('span');
-        name.className = 'availability-weekday';
-        name.textContent = dayFormat.format(new Date(Date.UTC(2024, 0, weekday)));
-        cells.appendChild(name);
-      }
-      var startColumn = (month.getUTCDay() + 6) % 7;
-      for (var i = 0; i < startColumn; i += 1) {
-        var spacer = document.createElement('span');
-        spacer.setAttribute('aria-hidden', 'true');
-        cells.appendChild(spacer);
-      }
-      var year = month.getUTCFullYear();
-      var monthNumber = month.getUTCMonth();
-      var length = new Date(Date.UTC(year, monthNumber + 1, 0)).getUTCDate();
-      for (var day = 1; day <= length; day += 1) {
-        var date = new Date(Date.UTC(year, monthNumber, day));
-        var isoDate = date.toISOString().slice(0, 10);
-        var cell = document.createElement('time');
-        cell.dateTime = isoDate;
-        cell.textContent = day;
-        if (marked.has(isoDate)) {
-          cell.className = 'availability-marked';
-          cell.setAttribute('aria-label', dateFormat.format(date) + (language === 'hu-HU' ? ' – jelölt dátum' : ' – marked date'));
-        }
-        cells.appendChild(cell);
-      }
-      days.replaceChildren(cells);
-    }
-
-    availability.querySelector('[data-month-back]').addEventListener('click', function () {
-      month.setUTCMonth(month.getUTCMonth() - 1);
-      renderMonth();
-    });
-    availability.querySelector('[data-month-forward]').addEventListener('click', function () {
-      month.setUTCMonth(month.getUTCMonth() + 1);
-      renderMonth();
-    });
-    renderMonth();
-  }
-
   /* ---------- FORMSPREE SUBMIT ---------- */
   var form = document.getElementById('contactForm');
   var submitting = false;
