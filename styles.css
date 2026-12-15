@@ -181,7 +181,48 @@ a {
   margin: 0;
 }
 
+.booking-offer {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 100%;
+  margin-top: 6px;
+  padding: 13px 22px;
+  border: 1px solid #d6bc8e;
+  border-radius: 18px;
+  background: linear-gradient(120deg, #fffdf9, #faecd4);
+  box-shadow: 0 8px 22px -14px #91672c66;
+  color: #604626;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.booking-offer strong {
+  padding-left: 16px;
+  border-left: 1px solid #d6bc8e;
+  color: #422e16;
+}
+
+.booking-offer:hover,
+.booking-offer:focus-visible {
+  border-color: #9c7843;
+  background: var(--gold-glow);
+}
+
 @media (max-width: 600px) {
+  .booking-offer {
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 20px;
+    font-size: 12px;
+  }
+  .booking-offer strong {
+    padding-left: 0;
+    border-left: 0;
+  }
   .hero {
     padding: 30px 16px 20px;
   }
@@ -764,6 +805,11 @@ a {
   font-style: italic;
 }
 
+.pricing-note-accent time {
+  white-space: nowrap;
+  color: var(--body-text);
+}
+
 /* ===== FAQ / RESZLETEK ===== */
 .faq-section,
 .faq-section * {
@@ -1040,11 +1086,13 @@ a {
   }
 }
 
-/* ===== KAPCSOLAT URLAP ===== */
+/* ===== NAVIGACIO CELPONTJAI ===== */
+#arak,
 #ajanlatkeres {
   scroll-margin-top: calc(var(--mobile-nav-height, 68px) + 18px);
 }
 
+/* ===== KAPCSOLAT URLAP ===== */
 .contact-section {
   padding: clamp(40px, 6vw, 90px) 16px;
   background:
