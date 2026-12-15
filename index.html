@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="assets/leaflet/leaflet.css">
 
   <!-- Saját styles -->
-  <link rel="stylesheet" href="styles.css?v=20261215-2">
+  <link rel="stylesheet" href="styles.css?v=20261215-3">
 
   <!-- Schema.org JSON-LD: LocalBusiness + Reviews -->
   <script type="application/ld+json">
@@ -123,15 +123,13 @@
   </nav>
 
   <section class="highlights" aria-label="Highlights 2026">
-    <div class="highlights-player">
-      <a class="embed-video-preview" href="https://www.youtube.com/watch?v=_EiXWVZteME"
-         aria-label="Highlights 2026 lejátszása a YouTube-lejátszóban">
-        <img src="assets/video-posters/_EiXWVZteME.jpg" width="1280" height="720" alt="" fetchpriority="high">
-        <span class="pf-play-icon" aria-hidden="true"></span>
-        <span class="highlights-title" lang="en">Highlights 2026</span>
-      </a>
-    </div>
-    <a class="highlights-link" href="https://www.youtube.com/watch?v=_EiXWVZteME" target="_blank" rel="noopener noreferrer" hidden>Megnyitás a YouTube-on</a>
+    <iframe class="highlights-player"
+      src="https://www.youtube-nocookie.com/embed/_EiXWVZteME?playsinline=1&amp;rel=0"
+      title="Highlights 2026 – YouTube"
+      loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allow="encrypted-media; picture-in-picture; fullscreen"
+      allowfullscreen></iframe>
   </section>
 
   <!-- ===== ABOUT ===== -->
@@ -767,6 +765,6 @@
   <script src="assets/leaflet/leaflet.js" defer></script>
   <script src="assets/map-basemap.js" defer></script>
   <script src="assets/map-data.js" defer></script>
-  <script src="script.js?v=20261215-2" defer></script>
+  <script src="script.js?v=20261215-3" defer></script>
 </body>
 </html>

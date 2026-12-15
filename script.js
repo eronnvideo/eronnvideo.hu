@@ -23,26 +23,6 @@
     });
   });
 
-  /* ---------- HIGHLIGHTS ---------- */
-  var preview = document.querySelector('.highlights-player a');
-  if (preview) {
-    preview.addEventListener('click', function (event) {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-
-      var videoId = new URL(preview.href).searchParams.get('v');
-      var player = document.createElement('iframe');
-      player.title = 'Highlights 2026 – YouTube';
-      player.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      player.allowFullscreen = true;
-      player.referrerPolicy = 'strict-origin-when-cross-origin';
-      player.src = 'https://www.youtube-nocookie.com/embed/' + videoId + '?autoplay=1&playsinline=1&rel=0';
-      preview.replaceWith(player);
-      document.querySelector('.highlights-link').hidden = false;
-      player.focus({ preventScroll: true });
-    });
-  }
-
   /* ---------- COOKIE CONSENT ---------- */
   var CONSENT_KEY = 'eronnvideo_consent_v2';
   var GOOGLE_ADS_ID = 'AW-11565926237';
