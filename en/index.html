@@ -34,7 +34,7 @@
   <link rel="stylesheet" href="../assets/leaflet/leaflet.css">
 
   <!-- Site styles -->
-  <link rel="stylesheet" href="../styles.css?v=20261215-3">
+  <link rel="stylesheet" href="../styles.css?v=20261216-7">
 
   <!-- Schema.org JSON-LD: LocalBusiness + Reviews -->
   <script type="application/ld+json">
@@ -113,12 +113,17 @@
   <!-- ===== NAV ===== -->
   <nav class="topnav" aria-label="Main navigation">
     <div class="nav-inner">
-      <a href="#referenciak" class="nav-link">Portfolio</a>
+      <a href="#referenciak" class="nav-link"><span class="nav-wide">Portfolio</span><span class="nav-small">Films</span></a>
       <a href="#arak" class="nav-link">Prices</a>
-      <a href="#elerhetoseg" class="nav-link">Availability</a>
       <a href="#ajanlatkeres" class="nav-link nav-link-cta">Enquiry</a>
-      <a href="#velemenyek" class="nav-link">Reviews</a>
-      <a href="#informaciok" class="nav-link">Information</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-more">
+        <span class="nav-icon" aria-hidden="true"></span>Menu
+      </button>
+      <div id="nav-more" class="nav-more">
+        <a href="#elerhetoseg" class="nav-link"><span class="nav-wide">Availability</span><span class="nav-small">Availability calendar</span></a>
+        <a href="#velemenyek" class="nav-link">Reviews</a>
+        <a href="#informaciok" class="nav-link"><span class="nav-wide">Information</span><span class="nav-small">Frequently asked questions</span></a>
+      </div>
     </div>
   </nav>
 
@@ -133,19 +138,19 @@
   </section>
 
   <!-- ===== ABOUT ===== -->
-  <section id="bemutatkozas" class="about-section">
+  <section id="bemutatkozas" class="about-section" aria-labelledby="about-title">
     <div class="about-inner">
-      <article class="about-card">
-        <div class="about-content">
-          <div class="about-text">
-            <p><strong>I am Aron, a wedding filmmaker.</strong></p>
-            <p>I create wedding films that carry the atmosphere of the day, not just the sequence of events. I believe a good filmmaker does not take over the moment, but quietly stays present for it.</p>
-            <p>I observe, wait, and capture real gestures: a look, a laugh, a movement that would otherwise pass unnoticed. I keep the process calm, so you can stay inside the day rather than perform for the camera.</p>
-            <p>My style is clean, cinematic and natural. I work with multiple cameras so the key moments remain complete from more than one perspective, while drone footage adds a quiet sense of scale.</p>
-            <p>I am not looking for staged scenes. I am looking for your story, as it really felt. If you want a film you will still want to watch ten years from now, you are in the right place.</p>
-          </div>
-        </div>
-      </article>
+      <img class="about-portrait" src="../assets/images/padanyi-aron-portre2.jpg"
+        alt="Wedding filmmaker Áron Padányi holding his camera" width="1429" height="1904" loading="lazy" decoding="async">
+      <div class="about-text">
+        <p class="about-role">Wedding filmmaker</p>
+        <h2 id="about-title">Hi, I’m Áron.</h2>
+        <p>What I love about filming weddings is that it takes creativity, precision and an instinct for what’s about to happen.</p>
+        <p>My style combines clean compositions, natural colours and cinematic storytelling. I pay particular attention to the small details that make your wedding unmistakably yours.</p>
+        <p>Having filmed more than fifty weddings, I know exactly when to move closer and when to stay in the background.</p>
+        <p>I believe the best footage comes when you’ve forgotten the camera is even there.</p>
+        <p class="about-experience"><strong>50+</strong> weddings</p>
+      </div>
     </div>
   </section>
 
@@ -161,10 +166,9 @@
         <article class="pf-card">
           <div class="pf-video-wrap">
             <div class="pf-video-frame">
-              <a class="embed-video-preview" href="https://www.youtube.com/watch?v=MjeHnNh0HDc" target="_blank" rel="noopener noreferrer" aria-label="Gabriella and Bence wedding film – Watch on YouTube">
+              <a class="embed-video-preview" href="https://www.youtube.com/watch?v=MjeHnNh0HDc" target="_blank" rel="noopener noreferrer" aria-label="Gabriella and Bence wedding film – Play on this page (YouTube)">
                 <img src="../assets/video-posters/MjeHnNh0HDc.jpg" alt="" loading="lazy">
                 <span class="pf-play-icon" aria-hidden="true"></span>
-                <span class="embed-video-label">Watch on YouTube</span>
               </a>
             </div>
           </div>
@@ -174,10 +178,9 @@
         <article class="pf-card">
           <div class="pf-video-wrap">
             <div class="pf-video-frame">
-              <a class="embed-video-preview" href="https://www.youtube.com/watch?v=eKNTt42kiek" target="_blank" rel="noopener noreferrer" aria-label="Barbi and Peti wedding film – Watch on YouTube">
+              <a class="embed-video-preview" href="https://www.youtube.com/watch?v=eKNTt42kiek" target="_blank" rel="noopener noreferrer" aria-label="Barbi and Peti wedding film – Play on this page (YouTube)">
                 <img src="../assets/video-posters/eKNTt42kiek.jpg" alt="" loading="lazy">
                 <span class="pf-play-icon" aria-hidden="true"></span>
-                <span class="embed-video-label">Watch on YouTube</span>
               </a>
             </div>
           </div>
@@ -187,10 +190,9 @@
         <article class="pf-card">
           <div class="pf-video-wrap">
             <div class="pf-video-frame">
-              <a class="embed-video-preview" href="https://www.youtube.com/watch?v=gUJsA5LvF0Q" target="_blank" rel="noopener noreferrer" aria-label="Noemi and Sandor wedding film – Watch on YouTube">
+              <a class="embed-video-preview" href="https://www.youtube.com/watch?v=gUJsA5LvF0Q" target="_blank" rel="noopener noreferrer" aria-label="Noemi and Sandor wedding film – Play on this page (YouTube)">
                 <img src="../assets/video-posters/gUJsA5LvF0Q.jpg" alt="" loading="lazy">
                 <span class="pf-play-icon" aria-hidden="true"></span>
-                <span class="embed-video-label">Watch on YouTube</span>
               </a>
             </div>
           </div>
@@ -200,10 +202,9 @@
         <article class="pf-card">
           <div class="pf-video-wrap">
             <div class="pf-video-frame">
-              <a class="embed-video-preview" href="https://www.youtube.com/watch?v=csWpaIX1Ex0" target="_blank" rel="noopener noreferrer" aria-label="Zsuzsi and Gyula wedding film – Watch on YouTube">
+              <a class="embed-video-preview" href="https://www.youtube.com/watch?v=csWpaIX1Ex0" target="_blank" rel="noopener noreferrer" aria-label="Zsuzsi and Gyula wedding film – Play on this page (YouTube)">
                 <img src="../assets/video-posters/csWpaIX1Ex0.jpg" alt="" loading="lazy">
                 <span class="pf-play-icon" aria-hidden="true"></span>
-                <span class="embed-video-label">Watch on YouTube</span>
               </a>
             </div>
           </div>
@@ -213,10 +214,9 @@
         <article class="pf-card">
           <div class="pf-video-wrap">
             <div class="pf-video-frame">
-              <a class="embed-video-preview" href="https://www.youtube.com/watch?v=FRpxVQsVf-4" target="_blank" rel="noopener noreferrer" aria-label="Fanni and Geri wedding film – Watch on YouTube">
+              <a class="embed-video-preview" href="https://www.youtube.com/watch?v=FRpxVQsVf-4" target="_blank" rel="noopener noreferrer" aria-label="Fanni and Geri wedding film – Play on this page (YouTube)">
                 <img src="../assets/video-posters/FRpxVQsVf-4.jpg" alt="" loading="lazy">
                 <span class="pf-play-icon" aria-hidden="true"></span>
-                <span class="embed-video-label">Watch on YouTube</span>
               </a>
             </div>
           </div>
@@ -226,10 +226,9 @@
         <article class="pf-card">
           <div class="pf-video-wrap">
             <div class="pf-video-frame">
-              <a class="embed-video-preview" href="https://www.youtube.com/watch?v=dKpMJqiJioY" target="_blank" rel="noopener noreferrer" aria-label="Anett and Márk wedding film – Watch on YouTube">
+              <a class="embed-video-preview" href="https://www.youtube.com/watch?v=dKpMJqiJioY" target="_blank" rel="noopener noreferrer" aria-label="Anett and Márk wedding film – Play on this page (YouTube)">
                 <img src="../assets/video-posters/dKpMJqiJioY.jpg" alt="" loading="lazy">
                 <span class="pf-play-icon" aria-hidden="true"></span>
-                <span class="embed-video-label">Watch on YouTube</span>
               </a>
             </div>
           </div>
@@ -240,6 +239,216 @@
     </div>
   </section>
 
+  <dialog class="film-dialog" aria-labelledby="film-title">
+    <div class="film-header">
+      <h2 id="film-title"></h2>
+      <button type="button" class="film-close" aria-label="Close player" autofocus>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
+      </button>
+    </div>
+    <div class="film-stage"></div>
+    <a class="film-external" target="_blank" rel="noopener noreferrer">Open on YouTube <span aria-hidden="true">↗</span></a>
+  </dialog>
+
+  <!-- ===== VELEMENYEK ===== -->
+  <section id="velemenyek" class="reviews-section" aria-labelledby="reviews-title">
+    <div class="section-title-wrap">
+      <h2 class="lux-title" id="reviews-title">Reviews</h2>
+      <p class="reviews-intro">Excerpts from couples’ Facebook reviews, translated from Hungarian.</p>
+    </div>
+    <div class="reviews-featured">
+      <figure class="review-feature">
+        <blockquote><p>“Although we usually dislike being on camera, with him the whole experience felt truly fun and relaxed.”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Dóri Pfandler-Katona</span>
+          <a class="review-source" href="https://www.facebook.com/katona.ddori/posts/pfbid0vjCkrRQMF5nsVs1qVUxFsdmJZqB67bptGVH9joNTfW5Eno2JxAWAcJ7y4WMYgjAel" target="_blank" rel="noopener noreferrer" aria-label="Dóri Pfandler-Katona’s full review on Facebook (opens a new tab)">Facebook <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+      <figure class="review-feature">
+        <blockquote><p>“Áron discreetly followed our entire day, capturing the important events and even the smallest details from multiple angles.”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Zsuzsi Kecskés-Benczur</span>
+          <a class="review-source" href="https://www.facebook.com/zsuzsii.b/posts/pfbid0xRpvUYSvb9X5GGkDHV54hWnUmKn6wRfUcjMBACBBfZPLCrz1mGDk6Xypmrk6gboFl" target="_blank" rel="noopener noreferrer" aria-label="Zsuzsi Kecskés-Benczur’s full review on Facebook (opens a new tab)">Facebook <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+      <figure class="review-feature">
+        <blockquote><p>“We have watched the shorter version every day since receiving it. A beautifully made, lasting memory of our wedding day.”</p></blockquote>
+        <figcaption>
+          <span class="review-author">Regina Égető-Kósa</span>
+          <a class="review-source" href="https://www.facebook.com/regina.kosa.7/posts/pfbid032Xo48w7g5P5HVfUxhVLJidpZrGYy6XXqsiiRBNF8ParYi4PbopCK2zmLrenGWHBYl" target="_blank" rel="noopener noreferrer" aria-label="Regina Égető-Kósa’s full review on Facebook (opens a new tab)">Facebook <span aria-hidden="true">↗</span></a>
+        </figcaption>
+      </figure>
+    </div>
+    <details class="reviews-more">
+      <summary>
+        <span class="reviews-expand">Read 20 more reviews</span>
+        <span class="reviews-collapse">Show fewer reviews</span>
+      </summary>
+      <div class="reviews-grid">
+        <figure class="review-quote-card">
+          <span class="review-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>“We wholeheartedly recommend Áron. He was professional throughout, and both the short and long films turned out beautifully.”</p></blockquote>
+          <figcaption>
+            <span class="review-author">Alexandra Szilágyi-Góg</span>
+            <a class="review-source" href="https://www.facebook.com/gog.alexandra.10/posts/pfbid02WKqeEd929DPSnJLa5Ww2D1ddu4HPzCTJAJzX2qA7MSuRU4J5XBxSLKwMcKpJKZVnl" target="_blank" rel="noopener noreferrer" aria-label="Alexandra Szilágyi-Góg’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
+          </figcaption>
+        </figure>
+        <figure class="review-quote-card">
+          <span class="review-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>“He made a fantastic film for us that is always a joy to watch again!”</p></blockquote>
+          <figcaption>
+            <span class="review-author">Luca Furák</span>
+            <a class="review-source" href="https://www.facebook.com/luca.zsiros/posts/pfbid036rKHLjxaj9oFZ8MNZt2HafSzTuLJZ5pGD1uZS7EvKw2ijPqpc5MqY2P5KTMzJXbRl" target="_blank" rel="noopener noreferrer" aria-label="Luca Furák’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
+          </figcaption>
+        </figure>
+        <figure class="review-quote-card">
+          <span class="review-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>“I wholeheartedly recommend Áron. Working together was really easy, and he made wonderful films!”</p></blockquote>
+          <figcaption>
+            <span class="review-author">Kovács-Csanaki Veronika</span>
+            <a class="review-source" href="https://www.facebook.com/veronika.csanaki/posts/pfbid0hxKduXHHBg5tAfaC28XCxDt1T8gemAYu6NYjVuayLx7yNxerdrE1oqwbdSkZgXGyl" target="_blank" rel="noopener noreferrer" aria-label="Kovács-Csanaki Veronika’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
+          </figcaption>
+        </figure>
+        <figure class="review-quote-card">
+          <span class="review-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>“He did a professional job, and we received wonderful films at a very fair price!”</p></blockquote>
+          <figcaption>
+            <span class="review-author">Meszlényi Leila</span>
+            <a class="review-source" href="https://www.facebook.com/Leila.0111111111111111111111/posts/pfbid0XDc79unMcx33HqZXq6ciFLizufZzU5sj97ZSPKT7YCGnvQLaLksDsUWjrNbvHXwBl" target="_blank" rel="noopener noreferrer" aria-label="Meszlényi Leila’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
+          </figcaption>
+        </figure>
+        <figure class="review-quote-card">
+          <span class="review-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>“Áron made our wedding films. He delivered wonderful work; choosing to work with him was the best decision.”</p></blockquote>
+          <figcaption>
+            <span class="review-author">Johanna Blahúz</span>
+            <a class="review-source" href="https://www.facebook.com/johanna.blahuz/posts/pfbid02Snk1tn7Aprwp3rrJGhbbSLjp6swZyhpSCs56j23iQY9fQPwmV4YL36MSoabBvWbml" target="_blank" rel="noopener noreferrer" aria-label="Johanna Blahúz’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
+          </figcaption>
+        </figure>
+        <figure class="review-quote-card">
+          <span class="review-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>“The short film captured the atmosphere of the day beautifully, and having it ready early was an extra joy.”</p></blockquote>
+          <figcaption>
+            <span class="review-author">Tóth-Üveges Gréta</span>
+            <a class="review-source" href="https://www.facebook.com/greta.uveges.1/posts/pfbid0255srJdH3WSfWHWYCYVBC8mn5rqNcFyFcMWwj84LNHHFHWswzV7PPNct8Fyt2jU3wl" target="_blank" rel="noopener noreferrer" aria-label="Tóth-Üveges Gréta’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
+          </figcaption>
+        </figure>
+        <figure class="review-quote-card">
+          <span class="review-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>“We wholeheartedly recommend Áron! He was so helpful and always there whenever we had a question!”</p></blockquote>
+          <figcaption>
+            <span class="review-author">Matusné Eigner Virág</span>
+            <a class="review-source" href="https://www.facebook.com/virag.eigner/posts/pfbid0DuJuSwbnVq59yfAfiUWvWvXweWCyGi87XtpnZJgwiTVSLjESmPzUVCQtDC5TV67nl" target="_blank" rel="noopener noreferrer" aria-label="Matusné Eigner Virág’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
+          </figcaption>
+        </figure>
+        <figure class="review-quote-card">
+          <span class="review-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>“Áron captured every moment beautifully; both the long film and the short version were perfect.”</p></blockquote>
+          <figcaption>
+            <span class="review-author">Levente Szigetvári</span>
+            <a class="review-source" href="https://www.facebook.com/hitmanlevi/posts/pfbid02sseU14qwS2oo4H84SKLWXkzzqShibVxdDBogJtuMu2B8A8drAqP8qSRseyz29hH2l" target="_blank" rel="noopener noreferrer" aria-label="Levente Szigetvári’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
+          </figcaption>
+        </figure>
+        <figure class="review-quote-card">
+          <span class="review-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>“The drone footage turned out beautifully too.”</p></blockquote>
+          <figcaption>
+            <span class="review-author">Hornyák Dóra</span>
+            <a class="review-source" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02kbfAqxYnDFiqptAXHX5jteMGy1nr67emyq4HvJvShEivBoBHiwgKfdcF8dp9iMALl&amp;id=100017724848145" target="_blank" rel="noopener noreferrer" aria-label="Hornyák Dóra’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
+          </figcaption>
+        </figure>
+        <figure class="review-quote-card">
+          <span class="review-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>“The films captured the atmosphere of our wedding perfectly, and everyone has been praising them ever since!”</p></blockquote>
+          <figcaption>
+            <span class="review-author">Révész-Almády Martina</span>
+            <a class="review-source" href="https://www.facebook.com/martina.almady/posts/pfbid0icohpsMtGS6zxre1t2H3Px8ZSA8pQxDet63bqTBNJ38gfyY5AhK9ZR6jUL6ckF9l" target="_blank" rel="noopener noreferrer" aria-label="Révész-Almády Martina’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
+          </figcaption>
+        </figure>
+        <figure class="review-quote-card">
+          <span class="review-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>“Working discreetly while capturing every important moment, he made a film we will treasure forever.”</p></blockquote>
+          <figcaption>
+            <span class="review-author">Bakos-Geng Anna</span>
+            <a class="review-source" href="https://www.facebook.com/anna.e.geng/posts/pfbid026AF7hw2eKLqDLdwfixQuc9UhiCJuU4anjRk4RyHCTqVJyjVhLG8jKMXcgt8d1YdWl" target="_blank" rel="noopener noreferrer" aria-label="Bakos-Geng Anna’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
+          </figcaption>
+        </figure>
+        <figure class="review-quote-card">
+          <span class="review-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>“He beautifully captured every important and intimate moment of our wedding. Professional and attentive.”</p></blockquote>
+          <figcaption>
+            <span class="review-author">András Papp</span>
+            <a class="review-source" href="https://www.facebook.com/andras.papp.355/posts/pfbid02USrX9US2fDSsNKXb2ZtFXE7UModdKDxM52q6gQQMk5TJaaoRRAPfFU8kDhho57Yvl" target="_blank" rel="noopener noreferrer" aria-label="András Papp’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
+          </figcaption>
+        </figure>
+        <figure class="review-quote-card">
+          <span class="review-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>“Throughout the day, he was kind, helpful and accommodating with us and the other suppliers. He captured every important detail.”</p></blockquote>
+          <figcaption>
+            <span class="review-author">Barbara Radnics-Csárádi</span>
+            <a class="review-source" href="https://www.facebook.com/barbaracsaradi/posts/pfbid0GRmVcJVr9ZZao5YPeaXdWfDR3ZsMoiS9cHuNNh6WtkpwRHt9TQpRvuc6Joqr7Wqul" target="_blank" rel="noopener noreferrer" aria-label="Barbara Radnics-Csárádi’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
+          </figcaption>
+        </figure>
+        <figure class="review-quote-card">
+          <span class="review-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>“The long film perfectly captures the atmosphere of the day; it feels as though we are reliving every moment.”</p></blockquote>
+          <figcaption>
+            <span class="review-author">Szigetvári Rádi Stella</span>
+            <a class="review-source" href="https://www.facebook.com/stella.radi.5/posts/pfbid02UCSQcion7TBNkUkqz3uEma9F6i4oeL4pUc23ezSvGK5auiSnKfiDSGGpcLyA7ZwSl" target="_blank" rel="noopener noreferrer" aria-label="Szigetvári Rádi Stella’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
+          </figcaption>
+        </figure>
+        <figure class="review-quote-card">
+          <span class="review-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>“Áron made my dream come true and created the perfect wedding film for us.”</p></blockquote>
+          <figcaption>
+            <span class="review-author">Földesi-Derjanecz Kincső</span>
+            <a class="review-source" href="https://www.facebook.com/kincso.derjanecz/posts/pfbid0fehtCS8UiPvbMGZbuG5roZ26JKHZ8t1iTCEt7oPfX3EdvKsSx46GJAFvMJKqGq4Kl" target="_blank" rel="noopener noreferrer" aria-label="Földesi-Derjanecz Kincső’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
+          </figcaption>
+        </figure>
+        <figure class="review-quote-card">
+          <span class="review-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>“The film turned out beautifully, both films were ready on time, and I can only recommend him!”</p></blockquote>
+          <figcaption>
+            <span class="review-author">Réka Tercs-Kálóczi</span>
+            <a class="review-source" href="https://www.facebook.com/reka.kaloczi/posts/pfbid0ox3VFJx5PHdbRbFjxmmd45WVHFfaCAfnv4gtL3g2YruyT2dTHpTrxfvsLJ3DWKq9l" target="_blank" rel="noopener noreferrer" aria-label="Réka Tercs-Kálóczi’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
+          </figcaption>
+        </figure>
+        <figure class="review-quote-card">
+          <span class="review-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>“The film was perfect in both quality and content. We met a reliable, very kind and lovely person.”</p></blockquote>
+          <figcaption>
+            <span class="review-author">Regécziné Várkonyi Dóra</span>
+            <a class="review-source" href="https://www.facebook.com/dori.varkonyi.7/posts/pfbid02ARV53gYVhy833cZzR6arYxAQbm7pfXb8LVuB1afsYbKnGLXUhqhzuf2womZcmrwwl" target="_blank" rel="noopener noreferrer" aria-label="Regécziné Várkonyi Dóra’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
+          </figcaption>
+        </figure>
+        <figure class="review-quote-card">
+          <span class="review-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>“Beautiful, high-quality films were made of our big day. We recommend him to everyone!”</p></blockquote>
+          <figcaption>
+            <span class="review-author">Dóra Nágel-Deák</span>
+            <a class="review-source" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02aEtDaTprViuMudgiyd3Xj75NK3eVTcRaFaEE2jGTpNcD5u3WZ4KCXSEFn14CV4Ffl&amp;id=100011555261449" target="_blank" rel="noopener noreferrer" aria-label="Dóra Nágel-Deák’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
+          </figcaption>
+        </figure>
+        <figure class="review-quote-card">
+          <span class="review-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>“The way the film was matched to the music was masterful, and it was done in a short time.”</p></blockquote>
+          <figcaption>
+            <span class="review-author">Angéla Vizi</span>
+            <a class="review-source" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02LtCxsz9WP8u3pKxcgLFBWofKrYDRxyBD7nid6Y3LHam2hu5xnD4oNtgvoUagoJqYl&amp;id=100004849247998" target="_blank" rel="noopener noreferrer" aria-label="Angéla Vizi’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
+          </figcaption>
+        </figure>
+        <figure class="review-quote-card">
+          <span class="review-quote-mark" aria-hidden="true">“</span>
+          <blockquote><p>“He also worked well with our photographer on the wedding day. Thank you for your work!”</p></blockquote>
+          <figcaption>
+            <span class="review-author">Rédeiné Zombori Xénia</span>
+            <a class="review-source" href="https://www.facebook.com/xenia.zombori/posts/pfbid02hyG33brfpr3PjvFCpHX756cyLhdA5kQxspBv3RMn3mLgdWzkGe5N3JmqX4KSBp3Nl" target="_blank" rel="noopener noreferrer" aria-label="Rédeiné Zombori Xénia’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
+          </figcaption>
+        </figure>
+      </div>
+    </details>
+  </section>
+
   <!-- ===== PRICING ===== -->
   <div id="arak" class="section-title-wrap">
     <h2 class="lux-title">Wedding film packages</h2>
@@ -248,7 +457,7 @@
   <section class="pricing-lite">
     <div class="pricing-grid">
 
-      <article class="p-card shine-blue">
+      <article class="p-card">
         <header class="p-head">
           <h3 class="p-title">Mini</h3>
           <span class="p-badge">Essential</span>
@@ -270,9 +479,10 @@
             <span class="price-value-strong">99&nbsp;000 Ft</span>
           </div>
         </div>
+        <a class="quote-link package-quote" href="#ajanlatkeres" data-package="Mini" aria-label="Request a quote for the Mini package">Request a quote</a>
       </article>
 
-      <article class="p-card shine-purple">
+      <article class="p-card p-card-featured">
         <header class="p-head">
           <h3 class="p-title">Full Day</h3>
           <span class="p-badge p-badge-premium">Most chosen</span>
@@ -295,9 +505,10 @@
             <span class="price-value-strong">249&nbsp;000 Ft</span>
           </div>
         </div>
+        <a class="quote-link package-quote" href="#ajanlatkeres" data-package="Full Day" aria-label="Request a quote for the Full Day package">Request a quote</a>
       </article>
 
-      <article class="p-card shine-gold">
+      <article class="p-card">
         <header class="p-head">
           <h3 class="p-title">Premium</h3>
           <span class="p-badge">Extra</span>
@@ -321,6 +532,7 @@
             <span class="price-value-strong">399&nbsp;000 Ft</span>
           </div>
         </div>
+        <a class="quote-link package-quote" href="#ajanlatkeres" data-package="Premium" aria-label="Request a quote for the Premium package">Request a quote</a>
       </article>
 
     </div>
@@ -361,7 +573,7 @@
 
   <!-- ===== KAPCSOLAT URLAP ===== -->
   <div class="section-title-wrap">
-    <h2 class="lux-title" id="ajanlatkeres">Enquiry</h2>
+    <h2 class="lux-title" id="ajanlatkeres" tabindex="-1">Enquiry</h2>
   </div>
 
   <section class="contact-section">
@@ -370,6 +582,16 @@
         <div class="contact-content">
 
           <form id="contactForm" class="contact-form" action="https://formspree.io/f/xrerwodr" method="POST">
+
+            <div class="form-field">
+              <label for="contact-package">Preferred package</label>
+              <select id="contact-package" name="package">
+                <option value="">Still deciding</option>
+                <option>Mini</option>
+                <option>Full Day</option>
+                <option>Premium</option>
+              </select>
+            </div>
 
             <div class="form-field">
               <label for="contact-name">Name <span class="req">*</span></label>
@@ -461,200 +683,6 @@
         <span class="contact-icon-label">YouTube</span>
       </a>
 
-    </div>
-  </section>
-
-  <!-- ===== VELEMENYEK ===== -->
-  <section id="velemenyek" class="reviews-section" aria-labelledby="reviews-title">
-    <div class="section-title-wrap">
-      <h2 class="lux-title" id="reviews-title">Reviews</h2>
-      <p class="reviews-intro">Excerpts from couples’ Facebook reviews, translated from Hungarian.</p>
-    </div>
-    <div class="reviews-grid">
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“We wholeheartedly recommend Áron. He was professional throughout, and both the short and long films turned out beautifully.”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Alexandra Szilágyi-Góg</span>
-          <a class="review-source" href="https://www.facebook.com/gog.alexandra.10/posts/pfbid02WKqeEd929DPSnJLa5Ww2D1ddu4HPzCTJAJzX2qA7MSuRU4J5XBxSLKwMcKpJKZVnl" target="_blank" rel="noopener noreferrer" aria-label="Alexandra Szilágyi-Góg’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“He made a fantastic film for us that is always a joy to watch again!”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Luca Furák</span>
-          <a class="review-source" href="https://www.facebook.com/luca.zsiros/posts/pfbid036rKHLjxaj9oFZ8MNZt2HafSzTuLJZ5pGD1uZS7EvKw2ijPqpc5MqY2P5KTMzJXbRl" target="_blank" rel="noopener noreferrer" aria-label="Luca Furák’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“I wholeheartedly recommend Áron. Working together was really easy, and he made wonderful films!”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Kovács-Csanaki Veronika</span>
-          <a class="review-source" href="https://www.facebook.com/veronika.csanaki/posts/pfbid0hxKduXHHBg5tAfaC28XCxDt1T8gemAYu6NYjVuayLx7yNxerdrE1oqwbdSkZgXGyl" target="_blank" rel="noopener noreferrer" aria-label="Kovács-Csanaki Veronika’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“He did a professional job, and we received wonderful films at a very fair price!”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Meszlényi Leila</span>
-          <a class="review-source" href="https://www.facebook.com/Leila.0111111111111111111111/posts/pfbid0XDc79unMcx33HqZXq6ciFLizufZzU5sj97ZSPKT7YCGnvQLaLksDsUWjrNbvHXwBl" target="_blank" rel="noopener noreferrer" aria-label="Meszlényi Leila’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“Áron made our wedding films. He delivered wonderful work; choosing to work with him was the best decision.”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Johanna Blahúz</span>
-          <a class="review-source" href="https://www.facebook.com/johanna.blahuz/posts/pfbid02Snk1tn7Aprwp3rrJGhbbSLjp6swZyhpSCs56j23iQY9fQPwmV4YL36MSoabBvWbml" target="_blank" rel="noopener noreferrer" aria-label="Johanna Blahúz’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“The short film captured the atmosphere of the day beautifully, and having it ready early was an extra joy.”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Tóth-Üveges Gréta</span>
-          <a class="review-source" href="https://www.facebook.com/greta.uveges.1/posts/pfbid0255srJdH3WSfWHWYCYVBC8mn5rqNcFyFcMWwj84LNHHFHWswzV7PPNct8Fyt2jU3wl" target="_blank" rel="noopener noreferrer" aria-label="Tóth-Üveges Gréta’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“We wholeheartedly recommend Áron! He was so helpful and always there whenever we had a question!”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Matusné Eigner Virág</span>
-          <a class="review-source" href="https://www.facebook.com/virag.eigner/posts/pfbid0DuJuSwbnVq59yfAfiUWvWvXweWCyGi87XtpnZJgwiTVSLjESmPzUVCQtDC5TV67nl" target="_blank" rel="noopener noreferrer" aria-label="Matusné Eigner Virág’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“Although we usually dislike being on camera, with him the whole experience felt truly fun and relaxed.”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Dóri Pfandler-Katona</span>
-          <a class="review-source" href="https://www.facebook.com/katona.ddori/posts/pfbid0vjCkrRQMF5nsVs1qVUxFsdmJZqB67bptGVH9joNTfW5Eno2JxAWAcJ7y4WMYgjAel" target="_blank" rel="noopener noreferrer" aria-label="Dóri Pfandler-Katona’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“Áron captured every moment beautifully; both the long film and the short version were perfect.”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Levente Szigetvári</span>
-          <a class="review-source" href="https://www.facebook.com/hitmanlevi/posts/pfbid02sseU14qwS2oo4H84SKLWXkzzqShibVxdDBogJtuMu2B8A8drAqP8qSRseyz29hH2l" target="_blank" rel="noopener noreferrer" aria-label="Levente Szigetvári’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“The drone footage turned out beautifully too.”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Hornyák Dóra</span>
-          <a class="review-source" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02kbfAqxYnDFiqptAXHX5jteMGy1nr67emyq4HvJvShEivBoBHiwgKfdcF8dp9iMALl&amp;id=100017724848145" target="_blank" rel="noopener noreferrer" aria-label="Hornyák Dóra’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“The films captured the atmosphere of our wedding perfectly, and everyone has been praising them ever since!”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Révész-Almády Martina</span>
-          <a class="review-source" href="https://www.facebook.com/martina.almady/posts/pfbid0icohpsMtGS6zxre1t2H3Px8ZSA8pQxDet63bqTBNJ38gfyY5AhK9ZR6jUL6ckF9l" target="_blank" rel="noopener noreferrer" aria-label="Révész-Almády Martina’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“Áron discreetly followed our entire day, capturing the important events and even the smallest details from multiple angles.”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Zsuzsi Kecskés-Benczur</span>
-          <a class="review-source" href="https://www.facebook.com/zsuzsii.b/posts/pfbid0xRpvUYSvb9X5GGkDHV54hWnUmKn6wRfUcjMBACBBfZPLCrz1mGDk6Xypmrk6gboFl" target="_blank" rel="noopener noreferrer" aria-label="Zsuzsi Kecskés-Benczur’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“We have watched the shorter version every day since receiving it. A beautifully made, lasting memory of our wedding day.”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Regina Égető-Kósa</span>
-          <a class="review-source" href="https://www.facebook.com/regina.kosa.7/posts/pfbid032Xo48w7g5P5HVfUxhVLJidpZrGYy6XXqsiiRBNF8ParYi4PbopCK2zmLrenGWHBYl" target="_blank" rel="noopener noreferrer" aria-label="Regina Égető-Kósa’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“Working discreetly while capturing every important moment, he made a film we will treasure forever.”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Bakos-Geng Anna</span>
-          <a class="review-source" href="https://www.facebook.com/anna.e.geng/posts/pfbid026AF7hw2eKLqDLdwfixQuc9UhiCJuU4anjRk4RyHCTqVJyjVhLG8jKMXcgt8d1YdWl" target="_blank" rel="noopener noreferrer" aria-label="Bakos-Geng Anna’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“He beautifully captured every important and intimate moment of our wedding. Professional and attentive.”</p></blockquote>
-        <figcaption>
-          <span class="review-author">András Papp</span>
-          <a class="review-source" href="https://www.facebook.com/andras.papp.355/posts/pfbid02USrX9US2fDSsNKXb2ZtFXE7UModdKDxM52q6gQQMk5TJaaoRRAPfFU8kDhho57Yvl" target="_blank" rel="noopener noreferrer" aria-label="András Papp’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“Throughout the day, he was kind, helpful and accommodating with us and the other suppliers. He captured every important detail.”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Barbara Radnics-Csárádi</span>
-          <a class="review-source" href="https://www.facebook.com/barbaracsaradi/posts/pfbid0GRmVcJVr9ZZao5YPeaXdWfDR3ZsMoiS9cHuNNh6WtkpwRHt9TQpRvuc6Joqr7Wqul" target="_blank" rel="noopener noreferrer" aria-label="Barbara Radnics-Csárádi’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“The long film perfectly captures the atmosphere of the day; it feels as though we are reliving every moment.”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Szigetvári Rádi Stella</span>
-          <a class="review-source" href="https://www.facebook.com/stella.radi.5/posts/pfbid02UCSQcion7TBNkUkqz3uEma9F6i4oeL4pUc23ezSvGK5auiSnKfiDSGGpcLyA7ZwSl" target="_blank" rel="noopener noreferrer" aria-label="Szigetvári Rádi Stella’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“Áron made my dream come true and created the perfect wedding film for us.”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Földesi-Derjanecz Kincső</span>
-          <a class="review-source" href="https://www.facebook.com/kincso.derjanecz/posts/pfbid0fehtCS8UiPvbMGZbuG5roZ26JKHZ8t1iTCEt7oPfX3EdvKsSx46GJAFvMJKqGq4Kl" target="_blank" rel="noopener noreferrer" aria-label="Földesi-Derjanecz Kincső’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“The film turned out beautifully, both films were ready on time, and I can only recommend him!”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Réka Tercs-Kálóczi</span>
-          <a class="review-source" href="https://www.facebook.com/reka.kaloczi/posts/pfbid0ox3VFJx5PHdbRbFjxmmd45WVHFfaCAfnv4gtL3g2YruyT2dTHpTrxfvsLJ3DWKq9l" target="_blank" rel="noopener noreferrer" aria-label="Réka Tercs-Kálóczi’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“The film was perfect in both quality and content. We met a reliable, very kind and lovely person.”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Regécziné Várkonyi Dóra</span>
-          <a class="review-source" href="https://www.facebook.com/dori.varkonyi.7/posts/pfbid02ARV53gYVhy833cZzR6arYxAQbm7pfXb8LVuB1afsYbKnGLXUhqhzuf2womZcmrwwl" target="_blank" rel="noopener noreferrer" aria-label="Regécziné Várkonyi Dóra’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“Beautiful, high-quality films were made of our big day. We recommend him to everyone!”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Dóra Nágel-Deák</span>
-          <a class="review-source" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02aEtDaTprViuMudgiyd3Xj75NK3eVTcRaFaEE2jGTpNcD5u3WZ4KCXSEFn14CV4Ffl&amp;id=100011555261449" target="_blank" rel="noopener noreferrer" aria-label="Dóra Nágel-Deák’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“The way the film was matched to the music was masterful, and it was done in a short time.”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Angéla Vizi</span>
-          <a class="review-source" href="https://www.facebook.com/permalink.php?story_fbid=pfbid02LtCxsz9WP8u3pKxcgLFBWofKrYDRxyBD7nid6Y3LHam2hu5xnD4oNtgvoUagoJqYl&amp;id=100004849247998" target="_blank" rel="noopener noreferrer" aria-label="Angéla Vizi’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
-      <figure class="review-quote-card">
-        <span class="review-quote-mark" aria-hidden="true">“</span>
-        <blockquote><p>“He also worked well with our photographer on the wedding day. Thank you for your work!”</p></blockquote>
-        <figcaption>
-          <span class="review-author">Rédeiné Zombori Xénia</span>
-          <a class="review-source" href="https://www.facebook.com/xenia.zombori/posts/pfbid02hyG33brfpr3PjvFCpHX756cyLhdA5kQxspBv3RMn3mLgdWzkGe5N3JmqX4KSBp3Nl" target="_blank" rel="noopener noreferrer" aria-label="Rédeiné Zombori Xénia’s full review on Facebook (opens a new tab)">Full review on Facebook</a>
-        </figcaption>
-      </figure>
     </div>
   </section>
 
@@ -762,9 +790,11 @@
     </div>
   </div>
 
+  <a class="quote-link mobile-quote" href="#ajanlatkeres" hidden>Request a quote</a>
+
   <script src="../assets/leaflet/leaflet.js" defer></script>
   <script src="../assets/map-basemap.js" defer></script>
   <script src="../assets/map-data.js" defer></script>
-  <script src="../script.js?v=20261215-3" defer></script>
+  <script src="../script.js?v=20261216-6" defer></script>
 </body>
 </html>

@@ -6,22 +6,114 @@
 (function () {
   'use strict';
 
-  /* ---------- SMOOTH SCROLL on nav ---------- */
+  /* The full set of links remains available if JavaScript is unavailable. */
+  var topnav = document.querySelector('.topnav');
+  var menuButton = document.querySelector('.nav-toggle');
+  var mobileLayout = window.matchMedia('(max-width: 760px)');
+
+  function closeMenu() {
+    if (menuButton) menuButton.setAttribute('aria-expanded', 'false');
+  }
+
+  if (topnav && menuButton) {
+    topnav.classList.add('nav-ready');
+    menuButton.addEventListener('click', function () {
+      var opening = menuButton.getAttribute('aria-expanded') !== 'true';
+      menuButton.setAttribute('aria-expanded', String(opening));
+      if (opening && topnav.querySelector('.nav-more').getBoundingClientRect().bottom > window.innerHeight) {
+        topnav.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        menuButton.focus({ preventScroll: true });
+      }
+    });
+    function dismissOutside(event) {
+      if (!topnav.contains(event.target)) closeMenu();
+    }
+    document.addEventListener('pointerdown', dismissOutside);
+    document.addEventListener('focusin', dismissOutside);
+    if (mobileLayout.addEventListener) mobileLayout.addEventListener('change', closeMenu);
+  }
+
   document.querySelectorAll('.nav-link').forEach(function (link) {
     link.addEventListener('click', function (e) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
       var href = link.getAttribute('href');
       if (href && href.startsWith('#')) {
         var target = document.querySelector(href);
         if (target) {
           e.preventDefault();
-          var nav = document.querySelector('.topnav');
-          var navOffset = (nav ? nav.offsetHeight : 70) + 18;
+          closeMenu();
+          var navOffset = (topnav ? topnav.offsetHeight : 70) + 18;
           var top = target.getBoundingClientRect().top + window.pageYOffset - navOffset;
-          window.scrollTo({ top: top, behavior: 'smooth' });
+          window.scrollTo({ top: top, behavior: 'auto' });
+          if (e.detail === 0) {
+            target.setAttribute('tabindex', '-1');
+            target.focus({ preventScroll: true });
+          }
         }
       }
     });
   });
+
+  /* ---------- PORTFOLIO PLAYER ---------- */
+  var player = document.querySelector('.film-dialog');
+  if (player && typeof player.showModal === 'function') {
+    var stage = player.querySelector('.film-stage');
+    var filmTitle = player.querySelector('#film-title');
+    var externalLink = player.querySelector('.film-external');
+    var lastPreview;
+
+    document.querySelectorAll('.embed-video-preview').forEach(function (preview) {
+      preview.setAttribute('aria-haspopup', 'dialog');
+      preview.addEventListener('click', function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        var id = new URL(preview.href).searchParams.get('v');
+        if (!/^[\w-]{11}$/.test(id)) return;
+        event.preventDefault();
+        if (player.open) return;
+        lastPreview = preview;
+        filmTitle.textContent = preview.closest('.pf-card').querySelector('.pf-name').textContent;
+        externalLink.href = preview.href;
+        var frame = document.createElement('iframe');
+        frame.title = filmTitle.textContent + ' – YouTube';
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        frame.allowFullscreen = true;
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
+        player.showModal();
+        document.documentElement.classList.add('film-open');
+        stage.replaceChildren(frame);
+      });
+    });
+
+    player.querySelector('.film-close').addEventListener('click', function () {
+      player.close();
+    });
+    player.addEventListener('click', function (event) {
+      if (event.target === player) player.close();
+    });
+    player.addEventListener('close', function () {
+      if (player.open) return;
+      stage.replaceChildren();
+      document.documentElement.classList.remove('film-open');
+      if (lastPreview) lastPreview.focus({ preventScroll: true });
+    });
+  }
+
+  /* ---------- PACKAGE ENQUIRIES ---------- */
+  var packageField = document.getElementById('contact-package');
+  if (packageField) {
+    document.querySelectorAll('.package-quote').forEach(function (link) {
+      link.addEventListener('click', function (event) {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        packageField.value = link.dataset.package;
+      });
+    });
+  }
 
   /* ---------- COOKIE CONSENT ---------- */
   var CONSENT_KEY = 'eronnvideo_consent_v2';
@@ -224,8 +316,27 @@
     });
   });
 
+  /* Keep the floating action clear of the review toggle, package links and form. */
+  var mobileQuote = document.querySelector('.mobile-quote');
+  if (mobileQuote && 'IntersectionObserver' in window) {
+    var visibleActions = new Set();
+    var quoteObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.target.matches('.highlights-player')) {
+          mobileQuote.classList.toggle('video-in-view', entry.isIntersecting);
+          return;
+        }
+        if (entry.isIntersecting) visibleActions.add(entry.target);
+        else visibleActions.delete(entry.target);
+      });
+      mobileQuote.hidden = visibleActions.size > 0;
+    });
+    document.querySelectorAll('.reviews-more summary, .package-quote, .contact-section, .highlights-player').forEach(function (element) {
+      quoteObserver.observe(element);
+    });
+  }
+
   /* ---------- MOBILE NAV STICKY LOCK ---------- */
-  var topnav = document.querySelector('.topnav');
   var mobileNavStart = 0;
 
   function updateMobileNavMetrics() {
@@ -241,7 +352,7 @@
 
   function updateMobileNavState() {
     if (!topnav) return;
-    var shouldStick = window.matchMedia('(max-width: 760px)').matches &&
+    var shouldStick = mobileLayout.matches &&
       window.pageYOffset >= mobileNavStart;
     document.body.classList.toggle('nav-is-stuck', shouldStick);
   }
